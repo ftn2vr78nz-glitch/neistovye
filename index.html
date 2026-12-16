@@ -33,11 +33,18 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 #lineup div{text-align:center;font-size:13px;color:var(--mute)}
 #lineup b{display:block;color:#fff;font:15px "Russo One",sans-serif}
 #lineup svg{width:100%;height:auto}
+#lineup .cnt{display:block;margin-top:4px;font:800 13px Rubik,sans-serif;color:#ffb3a8}
+#lineup .cnt b{display:inline;font:15px "Russo One",sans-serif;color:#fff}
+.total{display:flex;gap:10px;align-items:baseline;justify-content:center;flex-wrap:wrap;background:#ffffff10;border:1px solid #ffffff22;border-radius:12px;padding:8px 16px}
+.total b{font:clamp(26px,5vw,40px) "Russo One",sans-serif;color:var(--red);text-shadow:0 0 12px #ff3b2f66}
+.total span{color:#e4dfd8;font-size:15px}
+.total small{color:var(--mute);font-size:12.5px;width:100%;text-align:center}
 .ends{color:var(--mute);font-size:14px}
 </style>
 <section class="screen on" id="title">
   <h1>Приключения неистовых</h1>
   <p class="sub">Пятеро из зала «Берлога» осваивают кроссфит. Тренер Михалыч верит в них. Зря. Ты решаешь всё: как размяться, кто идёт на подход, кто страхует, как лечить. Травмы копятся, бинты не снимаются, кто-то может просто встать и уйти. А между комплексами на соревнованиях — баня и застолье. Не все переживут и это.</p>
+  <div class="total" id="total" hidden><span>Всего сыграно:</span><b id="totalN">—</b><span id="totalW">игр</span><small id="totalSrc"></small></div>
   <div id="lineup"></div>
   <button class="btn" id="start">Погнали</button>
   <p class="ends" id="endsFound"></p>
@@ -486,7 +493,7 @@ function choose(who,paras,keys,cb){story(who,paras,[]);pickable=keys;onPick=cb;t
 function guard(){if(!alive().length){ending();return true}if(S.morale<=0){ending();return true}return false}
 
 /* ---------- ход игры ---------- */
-function start(){S=newState();S.events=shuffle(EVENTS);show('game');$('#bg').innerHTML=bgSVG();dayIntro()}
+function start(){bump('games');S=newState();S.events=shuffle(EVENTS);show('game');$('#bg').innerHTML=bgSVG();dayIntro()}
 function dayIntro(){
   S.dizzy={};S.tries=0;S.warm=0;
   const back=[];
@@ -546,6 +553,7 @@ function approach(k,spot){
   $$('#story .spot button').forEach(b=>b.onclick=()=>{sClick();approach(k,b.dataset.s||null)});
 }
 function resolve(k,ap,spot){
+  bump('hero-'+k);
   const final=S.day>=7,m=final?FINAL[S.final.r]:MOVES[S.day];
   const r=chanceOf(k,m,ap,final,spot);
   let ok=chance(r.p),hurtRoll=chance(r.inj),mis='',spotHurt=false;
@@ -1034,11 +1042,37 @@ function ending(){
   if(['forever','cast','crutches'].includes(id)){sWin();setTimeout(sWin,500)}else sDead();
 }
 
+/* ---------- статистика ---------- */
+const API='https://api.counterapi.dev/v1/neistovye-berloga';
+let LS={games:0,heroes:{leha:0,tema:0,sanya:0,dima:0,grisha:0}};
+try{const v=JSON.parse(localStorage.getItem('neist-stats'));if(v&&v.heroes)LS=v}catch(e){}
+const saveLS=()=>{try{localStorage.setItem('neist-stats',JSON.stringify(LS))}catch(e){}};
+let GLOBAL=null;
+const cnt=j=>{if(!j)return 0;const v=j.count??j.value??(j.data&&(j.data.up_count??j.data.value));return Number(v)||0};
+async function api(path){const c=new AbortController();const t=setTimeout(()=>c.abort(),5000);try{const r=await fetch(API+path,{signal:c.signal});clearTimeout(t);if(r.status===404)return {count:0};if(!r.ok)throw 0;return await r.json()}catch(e){clearTimeout(t);throw e}}
+function bump(name){
+  if(name==='games')LS.games++;else LS.heroes[name.slice(5)]=(LS.heroes[name.slice(5)]||0)+1;saveLS();
+  api('/'+name+'/up').then(j=>{if(GLOBAL){const v=cnt(j);if(name==='games')GLOBAL.games=v;else GLOBAL.heroes[name.slice(5)]=v}}).catch(()=>{});
+}
+async function loadGlobal(){
+  try{const keys=['games',...ORDER.map(k=>'hero-'+k)];const r=await Promise.all(keys.map(k=>api('/'+k+'/')));
+    GLOBAL={games:cnt(r[0]),heroes:{}};ORDER.forEach((k,i)=>GLOBAL.heroes[k]=cnt(r[i+1]));}catch(e){GLOBAL=null}
+  renderStats();
+}
+const plural=(n,a,b,c)=>{const m=n%10,h=n%100;return m===1&&h!==11?a:m>=2&&m<=4&&(h<12||h>14)?b:c};
+function renderStats(){
+  const src=GLOBAL||LS,g=src.games;
+  $('#total').hidden=false;$('#totalN').textContent=g.toLocaleString('ru-RU');$('#totalW').textContent=plural(g,'игра','игры','игр');
+  $('#totalSrc').textContent=GLOBAL?'все игроки, вместе с ботом в Telegram':'на этом устройстве (общий счётчик работает в версии для Telegram)';
+  ORDER.forEach(k=>{const e=$('#cnt-'+k);if(e){const n=src.heroes[k]||0;e.innerHTML=`выходил на подход <b>${n.toLocaleString('ru-RU')}</b> ${plural(n,'раз','раза','раз')}`}});
+}
+
 /* ---------- экраны ---------- */
 function show(id){$$('.screen').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0)}
 function titleScreen(){
   show('title');
-  $('#lineup').innerHTML=ORDER.map(k=>`<div>${hero(k)}<b>${H[k].n}</b>${H[k].trait}</div>`).join('');
+  $('#lineup').innerHTML=ORDER.map(k=>`<div>${hero(k)}<b>${H[k].n}</b>${H[k].trait}<span class="cnt" id="cnt-${k}"></span></div>`).join('');
+  renderStats();loadGlobal();
   $('#endsFound').textContent=ENDS.length?`Открыто финалов: ${ENDS.length} из ${NEND}`:`Финалов: ${NEND}. Какой откроешь ты?`;
 }
 $('#start').onclick=start;$('#again').onclick=start;$('#menu').onclick=titleScreen;$('#toTitle').onclick=titleScreen;
