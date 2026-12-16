@@ -1043,7 +1043,7 @@ function ending(){
 }
 
 /* ---------- статистика ---------- */
-const API='https://api.counterapi.dev/v1/neistovye-berloga';
+const API='https://abacus.jasoncameron.dev',NS='neistovye-berloga';
 let LS={games:0,heroes:{leha:0,tema:0,sanya:0,dima:0,grisha:0}};
 try{const v=JSON.parse(localStorage.getItem('neist-stats'));if(v&&v.heroes)LS=v}catch(e){}
 const saveLS=()=>{try{localStorage.setItem('neist-stats',JSON.stringify(LS))}catch(e){}};
@@ -1052,10 +1052,10 @@ const cnt=j=>{if(!j)return 0;const v=j.count??j.value??(j.data&&(j.data.up_count
 async function api(path){const c=new AbortController();const t=setTimeout(()=>c.abort(),5000);try{const r=await fetch(API+path,{signal:c.signal});clearTimeout(t);if(r.status===404)return {count:0};if(!r.ok)throw 0;return await r.json()}catch(e){clearTimeout(t);throw e}}
 function bump(name){
   if(name==='games')LS.games++;else LS.heroes[name.slice(5)]=(LS.heroes[name.slice(5)]||0)+1;saveLS();
-  api('/'+name+'/up').then(j=>{if(GLOBAL){const v=cnt(j);if(name==='games')GLOBAL.games=v;else GLOBAL.heroes[name.slice(5)]=v}}).catch(()=>{});
+  api('/hit/'+NS+'/'+name).then(j=>{if(GLOBAL){const v=cnt(j);if(name==='games')GLOBAL.games=v;else GLOBAL.heroes[name.slice(5)]=v}}).catch(()=>{});
 }
 async function loadGlobal(){
-  try{const keys=['games',...ORDER.map(k=>'hero-'+k)];const r=await Promise.all(keys.map(k=>api('/'+k+'/')));
+  try{const keys=['games',...ORDER.map(k=>'hero-'+k)];const r=await Promise.all(keys.map(k=>api('/get/'+NS+'/'+k)));
     GLOBAL={games:cnt(r[0]),heroes:{}};ORDER.forEach((k,i)=>GLOBAL.heroes[k]=cnt(r[i+1]));}catch(e){GLOBAL=null}
   renderStats();
 }
