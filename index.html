@@ -298,49 +298,51 @@ function injGear(inj){
   return o;
 }
 /* ---------- экипировка ---------- */
-const BUDGET=10000;
 const GEAR=[
- {id:'none',n:'Ничего',price:0,d:'Неистовым экипировка не нужна. +1 к духу команды',prot:{},q:'Настоящему неистовому нужны только шорты и вера.'},
- {id:'knee',n:'Наколенники «Броня»',price:2500,d:'колено защищено на 60%',prot:{knee:.6},q:'Колени наконец-то в домике.'},
- {id:'belt',n:'Пояс тяжелоатлета',price:3000,d:'спина защищена на 60%, +6% на силовых',prot:{back:.6},bonus:m=>m.t==='power'||m.t==='both'?.06:0,q:'Затянул так, что видно будущее.'},
- {id:'wraps',n:'Кистевые бинты',price:1000,d:'запястье защищено на 60%',prot:{wrist:.6},q:'Теперь запястья как у боксёра. Только боксёр умнее.'},
- {id:'shoes',n:'Штангетки',price:4000,d:'+12% на рывке и комплексах, голеностоп защищён на 30%',prot:{ankle:.3},bonus:m=>m.a==='a-lift'||m.t==='both'?.12:m.t==='power'?.05:0,q:'Каблук как у тёщи. Устойчивость как у танка.'},
- {id:'grips',n:'Гимнастические накладки',price:1500,d:'+10% на канате, кольцах и ходьбе на руках, плечо +20%',prot:{shoulder:.2},bonus:m=>['a-climb','a-up','a-flip'].includes(m.a)?.1:0,q:'Мозоли подали заявление об увольнении.'},
- {id:'socks',n:'Компрессионные гетры',price:2000,d:'голеностоп защищён на 50%, колено на 20%',prot:{ankle:.5,knee:.2},q:'Ноги сдавлены так, что кровь течёт в обратную сторону. Говорят, так надо.'},
- {id:'helmet',n:'Велосипедный шлем',price:800,d:'голова защищена на 75%. Все ржут: +1 к духу',prot:{head:.75},q:'Выгляжу как курьер. Зато как живой курьер.'},
- {id:'tape',n:'Набор тейпов',price:700,d:'первая травма не отнимет ♥ — тейп примет удар',prot:{},q:'Обмотался так, что сам себя не узнаю.'},
- {id:'rope',n:'Скоростная скакалка',price:1200,d:'+18% на двойных прыжках и бёрпи',prot:{},bonus:m=>m.a==='a-jump'?.18:m.a==='a-burpee'?.06:0,q:'Свистит так, что соседи думают — пришёл ОМОН.'},
- {id:'ali',n:'Пояс с распродажи',price:300,d:'как настоящий, но дешёвый. Может лопнуть в самый неподходящий момент',prot:{back:.4},bonus:m=>m.t==='power'?.04:0,q:'Написано «натуральная кожа». Пахнет резиновой уточкой.'},
- {id:'lucky',n:'Счастливые трусы',price:0,d:'не стираны с прошлых соревнований. Каждый успех: +1 к духу',prot:{},q:'В них я однажды сделал подтягивание. Одно. Но сделал.'},
+ {id:'none',n:'Ничего',d:'«Неистовым экипировка не нужна». +1 к духу',prot:{},q:'Настоящему неистовому нужны только шорты и вера.'},
+ {id:'lucky',n:'Счастливые трусы',d:'не стираны с прошлых соревнований. Каждый успех: +1 к духу',prot:{},q:'В них я однажды подтянулся. Один раз. Но подтянулся.'},
+ {id:'woolsocks',n:'Бабушкины шерстяные носки',d:'греют голеностоп (+35% защиты). Колются. Скользят',prot:{ankle:.35,knee:.1},q:'Бабушка вязала с любовью. И, кажется, с крапивой.'},
+ {id:'headband',n:'Повязка «Мне снова 1987-й»',d:'+5% ко всему, потому что выглядишь как герой боевика',prot:{},bonus:()=>.05,q:'Чувствую, как во мне просыпается саундтрек.'},
+ {id:'ushanka',n:'Шапка-ушанка',d:'голова защищена на 50%. Жарко. Уши хлопают',prot:{head:.5},q:'Тепло, мягко и абсолютно не по сезону.'},
+ {id:'boots',n:'Резиновые сапоги',d:'ноги защищены, но прыгать в них — подвиг',prot:{ankle:.5,knee:.2},q:'Взял у тёщи с дачи. Пахнут огурцами.'},
+ {id:'robebelt',n:'Пояс от бабушкиного халата',d:'пояс тяжелоатлета для бедных: спина +35%, силовые +4%',prot:{back:.35},bonus:m=>m.t==='power'?.04:0,q:'Розовый. Пушистый. С кисточками. Держит спину морально.'},
+ {id:'goggles',n:'Очки для бассейна',d:'пот не щиплет глаза: +7% на технических движениях',prot:{},bonus:m=>m.t==='tech'?.07:0,q:'Вижу всё. Особенно своё отражение в зеркале.'},
+ {id:'hardhat',n:'Строительная каска',d:'голова защищена на 75%. Цепляется за всё',prot:{head:.75},q:'Нашёл на стройке за Берлогой. Прораб не против. Наверное.'},
+ {id:'floaties',n:'Надувные нарукавники',d:'плечи +40% защиты. Могут лопнуть',prot:{shoulder:.4},q:'Если зал затопит — я готов.'},
+ {id:'gloves',n:'Перчатки для мытья посуды',d:'хват на канате +8%, запястья +30%. Гриф в них скользит',prot:{wrist:.3},bonus:m=>m.a==='a-climb'?.08:m.a==='a-up'?.05:0,q:'Жёлтые. Резиновые. После тренировки помою ими посуду.'},
+ {id:'medal',n:'Медальон с портретом Михалыча',d:'Михалыч смотрит: +4% ко всему и +1 к духу',prot:{},bonus:()=>.04,q:'Михалыч на фото смотрит так, что хочется работать.'},
+ {id:'tee',n:'Футболка «Не толстый, а массонабор»',d:'никакой пользы. Но весь зал ржёт: +2 к духу',prot:{},q:'Наконец-то честная одежда.'},
 ];
 const GBY=Object.fromEntries(GEAR.map(g=>[g.id,g]));
 const MIS={
- shoes:{moves:['a-jump','a-burpee','a-squat'],pen:.12,inj:.14,part:'ankle',w:'прыгать и приседать на каблуке — так себе идея',t:['Прыгать в штангетках — как танцевать в ластах. {n} подвернул ногу на каблуке.','{n} в штангетках завалился назад, как шкаф на высоком каблуке.']},
- belt:{moves:['a-burpee','a-flip','a-jump','a-squat'],pen:.08,inj:.1,part:'back',w:'пояс нужен для штанги, а не для акробатики',t:['Пояс съехал на грудь и перекрыл дыхание. {n} рухнул, как мешок с креатином.','{n} делал движение в поясе: пряжка впивалась в рёбра. На десятом повторе рёбра сдались.']},
- ali:{moves:['a-burpee','a-flip','a-jump','a-squat'],pen:.08,inj:.1,part:'back',w:'розовый пояс мешает и выглядит странно',t:['Розовый пояс с распродажи расстегнулся, и {n} запутался в нём, как в лиане.']},
- helmet:{moves:['a-jump','a-climb'],pen:.08,inj:.12,part:'head',w:'шлем цепляется за всё подряд',t:['Скакалка зацепилась за шлем и щёлкнула {n} по лбу. Шлем защищает голову, но не от самого шлема.','На канате {n} упёрся шлемом в перекладину и застрял. Слезали головой вниз.']},
- grips:{moves:['a-lift','a-burpee'],pen:.1,inj:.12,part:'wrist',w:'накладки скользят на штанге и полу',t:['Накладки съехали, гриф выскользнул. {n} поймал штангу запястьем.','{n} в накладках упёрся в пол, а ладони поехали, как по льду.']},
- socks:{moves:['a-climb'],pen:.12,inj:.14,part:'ankle',w:'скользкие гетры на канате — путь вниз',t:['Компрессионные гетры оказались скользкими. {n} съехал по канату, как пожарный, только без пожара.']},
- wraps:{moves:['a-climb','a-up'],pen:.08,inj:.1,part:'shoulder',w:'бинты разматываются на канате и кольцах',t:['Бинт размотался и примотал {n} к канату. Снимали всей командой.','Бинт размотался и обмотал кольцо. {n} повис, как новогодняя игрушка.']},
- rope:{moves:['a-lift','a-climb'],pen:.08,inj:.1,part:'head',w:'скакалка на шее цепляется за снаряды',t:['Скакалка на шее зацепилась за гриф. Штанга поехала, {n} — следом.','Скакалка зацепилась за канат. {n} повис. Михалыч перерезал её ножом для шашлыка.']},
- knee:{moves:['a-flip'],pen:.05,inj:.08,part:'head',w:'наколенники перевешивают в стойке на руках',t:['В наколенниках {n} не удержал стойку: колени перевесили. Лицом в магнезию.']},
  lucky:{moves:['a-squat','a-lift'],pen:0,inj:0,part:null,w:'трусы старые, шов на честном слове',t:['На глубоком приседе счастливые трусы лопнули по шву. Зал аплодирует стоя. {n} — нет.']},
+ woolsocks:{moves:['a-jump','a-burpee'],pen:.08,inj:.1,part:'ankle',w:'шерсть скользит по полу',t:['Бабушкины носки поехали по полу, как по льду. {n} сел на шпагат, которого у него никогда не было.']},
+ headband:{moves:['a-flip'],pen:.05,inj:.08,part:'head',w:'повязка сползает на глаза',t:['Повязка сползла на глаза прямо в стойке на руках. {n} уверенно пошёл на руках в стену.']},
+ ushanka:{moves:['a-burpee','a-jump','a-flip'],pen:.06,inj:.07,part:'head',w:'уши шапки хлопают и закрывают обзор',t:['Уши ушанки захлопали, как крылья. {n} ничего не видел и въехал лбом в ящик.','В стойке на руках ушанка слетела, и {n} пошёл её догонять. На руках.']},
+ boots:{moves:['a-jump','a-squat','a-flip','a-climb','a-burpee'],pen:.1,inj:.12,part:'ankle',w:'в резиновых сапогах можно только на дачу',t:['Сапог улетел в сторону Михалыча. {n} приземлился на одну ногу. Неудачно.','{n} лезет по канату в резиновых сапогах. Сапоги скользят, канат смеётся.']},
+ robebelt:{moves:['a-flip','a-jump'],pen:.05,inj:.06,part:'back',w:'кисточки халата путаются в ногах',t:['Пояс от халата развязался, кисточки запутались в ногах. {n} упал красиво, как в балете.']},
+ goggles:{moves:['a-flip','a-up'],pen:.07,inj:.08,part:'head',w:'очки запотевают вверх ногами',t:['Очки для бассейна запотели. {n} нырнул. Но не в воду, а в пол.']},
+ hardhat:{moves:['a-climb','a-jump','a-up'],pen:.06,inj:.08,part:'shoulder',w:'каска сползает и цепляется',t:['Каска съехала на нос, {n} сорвался с каната. Каска цела. {n} — не совсем.']},
+ floaties:{moves:['a-up','a-climb','a-lift'],pen:.05,inj:0,part:null,w:'нарукавники мешают и могут лопнуть',t:['Нарукавники лопнули с таким хлопком, что Михалыч упал на пол. Все целы, все ржут.']},
+ gloves:{moves:['a-lift','a-burpee'],pen:.08,inj:.1,part:'wrist',w:'резиновые перчатки скользят',t:['Гриф выскользнул из перчаток для посуды, как мокрая тарелка. {n} поймал его запястьем.']},
+ medal:{moves:['a-flip','a-jump'],pen:.03,inj:.05,part:'head',w:'медальон болтается и бьёт по лицу',t:['Медальон с Михалычем раскачался и прилетел {n} прямо в нос. Михалыч на фото даже не моргнул.']},
 };
 const misOf=(k,m)=>{const g=S.gear[k],x=g&&MIS[g];return x&&x.moves.includes(m.a)?x:null};
 let curGear={};
 function gearSVG(id){
   switch(id){
-   case 'knee':return [31.5,54.5].map(x=>`<rect x="${x-1.5}" y="132" width="17" height="17" rx="5" fill="#b8261c"/><rect x="${x-1.5}" y="135" width="17" height="3" fill="#111"/><rect x="${x-1.5}" y="143" width="17" height="3" fill="#111"/>`).join('');
-   case 'belt':return '<rect x="25" y="101" width="50" height="11" rx="2" fill="#5a3418"/><rect x="25" y="103" width="50" height="1.5" fill="#7a4c2c"/><rect x="44" y="100" width="12" height="13" rx="2" fill="none" stroke="#d8b24a" stroke-width="2.5"/>';
-   case 'ali':return '<rect x="25" y="101" width="50" height="11" rx="2" fill="#ff4fd8"/><rect x="44" y="100" width="12" height="13" rx="2" fill="none" stroke="#c0c0c0" stroke-width="2.5"/><text x="34" y="109" font-family="Rubik" font-size="5" font-weight="700" fill="#fff">SALE</text>';
-   case 'wraps':return [14,86].map(x=>`<rect x="${x-6}" y="95" width="12" height="9" rx="1.5" fill="#d8342b"/><path d="M${x-6} 98 h12 M${x-6} 101 h12" stroke="#8a1a12" stroke-width=".8"/>`).join('');
-   case 'shoes':return [27,52].map(x=>`<path d="M${x} 156 h19 q3 0 3.5 3.5 v5 h-24 q-.5 -6 1.5 -8.5Z" fill="#c8261c"/><rect x="${x-2}" y="163" width="25" height="4.5" rx="1" fill="#5a3418"/><rect x="${x+4}" y="158" width="13" height="3" fill="#fff"/>`).join('');
-   case 'grips':return [14,86].map(x=>`<circle cx="${x}" cy="108" r="5" fill="#222"/><rect x="${x-3}" y="100" width="6" height="5" fill="#222"/>`).join('');
-   case 'socks':return [32,55].map(x=>`<rect x="${x-.5}" y="131" width="14" height="29" rx="4" fill="#9be03a"/><path d="M${x} 136 h13 M${x} 139 h13" stroke="#111" stroke-width="1.5"/>`).join('');
-   case 'helmet':return '<path d="M31 24 Q31 3 50 3 Q69 3 69 24 Q50 18 31 24Z" fill="#f5c04a"/><path d="M38 8 v10 M46 5 v12 M54 5 v12 M62 8 v10" stroke="#2a2a2a" stroke-width="2.4" stroke-linecap="round"/><path d="M31 24 Q50 18 69 24" stroke="#2f6fd8" stroke-width="3" fill="none"/><path d="M33 25 Q36 44 47 50 M67 25 Q64 44 53 50" stroke="#222" stroke-width="1.3" fill="none"/>';
-   case 'tape':return '<path d="M20 58 L30 74 M80 58 L70 74" stroke="#3aa0ff" stroke-width="4" opacity=".9"/><path d="M33 140 h12 M56 140 h12" stroke="#ff4f86" stroke-width="3.5" opacity=".9"/>';
-   case 'rope':return '<ellipse cx="32" cy="70" rx="13" ry="18" fill="none" stroke="#ff3b2f" stroke-width="1.6" transform="rotate(-25 32 70)"/><rect x="40" y="82" width="3" height="9" rx="1.5" fill="#222"/><rect x="20" y="52" width="3" height="9" rx="1.5" fill="#222"/>';
    case 'lucky':return '<path d="M27 107 L73 107 L75 132 L53.5 133.5 L50 123 L46.5 133.5 L25 132Z" fill="#f4efe0"/>'+[[33,114],[45,118],[58,113],[67,121],[36,126],[62,128],[50,110]].map(([x,y])=>`<path d="M${x} ${y+1.5} l-2.5 -2.5 a1.4 1.4 0 0 1 2.5 -1.5 a1.4 1.4 0 0 1 2.5 1.5Z" fill="#d8342b"/>`).join('')+'<rect x="27" y="106" width="46" height="5" rx="1.5" fill="#d8342b"/>';
+   case 'woolsocks':return [32,55].map(x=>`<rect x="${x-.5}" y="131" width="14" height="29" rx="4" fill="#c8261c"/><rect x="${x-1}" y="130" width="15" height="5" rx="2" fill="#f4efe0"/><path d="M${x} 141 l3.5 -3 l3.5 3 l3.5 -3 l3 3 M${x} 150 l3.5 -3 l3.5 3 l3.5 -3 l3 3" stroke="#f4efe0" stroke-width="1.6" fill="none"/>`).join('');
+   case 'headband':return '<rect x="32" y="16.5" width="36" height="6" rx="3" fill="#d8342b"/><path d="M67 19 q9 2 13 11 M67 20 q6 7 5 15" stroke="#d8342b" stroke-width="3" fill="none" stroke-linecap="round"/>';
+   case 'ushanka':return '<path d="M30 23 Q30 3 50 3 Q70 3 70 23Z" fill="#7a5230"/><path d="M36 10 l3 4 M44 6 l2 5 M54 6 l-1 5 M62 9 l-3 4" stroke="#5a3818" stroke-width="1.2"/><rect x="28.5" y="18" width="43" height="8" rx="4" fill="#b8946a"/><path d="M29 22 q-5 11 0 22 h7 v-20Z M71 22 q5 11 0 22 h-7 v-20Z" fill="#b8946a"/><circle cx="50" cy="11" r="3.2" fill="#c0392b"/><path d="M48.5 9.5 l3 3 M51.5 9.5 l-3 3" stroke="#f5c04a" stroke-width="1"/>';
+   case 'boots':return [30,53].map(x=>`<path d="M${x} 137 h16 v21 q9 0 10 4 v5.5 h-27Z" fill="#2f8a3a"/><rect x="${x-1}" y="136" width="18" height="4" rx="1.5" fill="#1f6a2a"/><rect x="${x-1}" y="164" width="28" height="3.5" rx="1.5" fill="#1a4a1e"/>`).join('');
+   case 'robebelt':return '<rect x="25" y="102" width="50" height="7" rx="3.5" fill="#ff9fd0"/><path d="M50 105.5 q-11 -9 -13 2 q8 5 13 -2 q11 -9 13 2 q-8 5 -13 -2" fill="#ff6fb8"/><path d="M48 108 l-4 15 M52 108 l5 14" stroke="#ff9fd0" stroke-width="3.2" stroke-linecap="round"/><circle cx="44" cy="124" r="2.5" fill="#ff6fb8"/><circle cx="57" cy="123" r="2.5" fill="#ff6fb8"/>';
+   case 'goggles':return '<path d="M33 27.5 h34" stroke="#2f6fd8" stroke-width="2"/><ellipse cx="43" cy="28" rx="5.6" ry="4.6" fill="#8fd3ff" opacity=".75" stroke="#2f6fd8" stroke-width="2"/><ellipse cx="57" cy="28" rx="5.6" ry="4.6" fill="#8fd3ff" opacity=".75" stroke="#2f6fd8" stroke-width="2"/><ellipse cx="41.5" cy="26.5" rx="1.6" ry="1" fill="#fff"/><ellipse cx="55.5" cy="26.5" rx="1.6" ry="1" fill="#fff"/>';
+   case 'hardhat':return '<path d="M31 22 Q31 3.5 50 3.5 Q69 3.5 69 22Z" fill="#f5c400"/><rect x="27" y="19" width="46" height="5.5" rx="2.5" fill="#e0b000"/><path d="M50 4 v15 M42 6 v13 M58 6 v13" stroke="#e0b000" stroke-width="2.4"/><ellipse cx="41" cy="10" rx="4" ry="2" fill="#fff" opacity=".45"/>';
+   case 'floaties':return [18.5,81.5].map(x=>`<ellipse cx="${x}" cy="73" rx="10.5" ry="7.5" fill="#ff8a2a" stroke="#d86a1a" stroke-width="1.5"/><path d="M${x-10} 73 h20" stroke="#ffd27a" stroke-width="2"/><ellipse cx="${x-3}" cy="69.5" rx="3" ry="1.5" fill="#fff" opacity=".6"/>`).join('');
+   case 'gloves':return [14,86].map(x=>`<path d="M${x} 89 Q${x-1.5} 97 ${x} 104" stroke="#f5d020" stroke-width="12" stroke-linecap="round" fill="none"/><circle cx="${x}" cy="108" r="6.4" fill="#f5d020"/><rect x="${x-7}" y="86" width="14" height="5" rx="2" fill="#e0b800"/><path d="M${x-3} 111 v3 M${x} 112 v3 M${x+3} 111 v3" stroke="#e0b800" stroke-width="2" stroke-linecap="round"/>`).join('');
+   case 'medal':return '<path d="M40 52 Q50 76 60 52" stroke="#d8b24a" stroke-width="1.6" fill="none"/><circle cx="50" cy="75" r="7.5" fill="#d8b24a"/><circle cx="50" cy="75" r="5.4" fill="#f4efe0"/><circle cx="50" cy="73.5" r="2.2" fill="#c8946a"/><path d="M46.5 78.5 q3.5 -3 7 0" fill="#555"/><path d="M48 72.8 h1 M51 72.8 h1" stroke="#222" stroke-width=".8"/>';
+   case 'tee':return '<path d="M22 60 Q26 52 40 50 Q50 56 60 50 Q74 52 78 60 L75.5 111 Q50 115 24.5 111Z" fill="#f4f1ea"/><circle cx="24" cy="62" r="8.5" fill="#f4f1ea"/><circle cx="76" cy="62" r="8.5" fill="#f4f1ea"/><path d="M40 50 Q50 58.5 60 50" stroke="#cfc8bc" stroke-width="3" fill="none"/><text x="50" y="80" text-anchor="middle" font-family="Russo One,Impact,sans-serif" font-size="6" fill="#d8342b">НЕ ТОЛСТЫЙ,</text><text x="50" y="88" text-anchor="middle" font-family="Russo One,Impact,sans-serif" font-size="6" fill="#d8342b">А МАССОНАБОР</text>';
    default:return '';
   }
 }
@@ -578,48 +580,49 @@ function choose(who,paras,keys,cb){story(who,paras,[]);pickable=keys;onPick=cb;t
 function guard(){if(!alive().length){ending();return true}if(S.morale<=0){ending();return true}return false}
 
 /* ---------- ход игры ---------- */
-function start(){{const v=$('#myName')&&$('#myName').value;if(v){myName=cleanName(v);try{localStorage.setItem('neist-name',myName)}catch(e){}}}bump('games');S=newState();curGear=S.gear;S.events=shuffle(EVENTS);show('game');$('#bg').innerHTML=bgSVG();gearScreen(dayIntro)}
+function start(){{const v=$('#myName')&&$('#myName').value;if(v){myName=cleanName(v);try{localStorage.setItem('neist-name',myName)}catch(e){}}}bump('games');S=newState();curGear=S.gear;S.events=shuffle(EVENTS);show('game');$('#bg').innerHTML=bgSVG();dayIntro()}
 function gearScreen(next){
   const cut=$('#cut');showActor(null);showProp('');cut.classList.add('on');
+  const first=!S.geared;
   let cur=alive()[0];
-  const used=id=>alive().filter(k=>S.gear[k]===id).length;
-  const free=id=>GBY[id].price===0?99:(S.inv[id]||0)-used(id);
-  const draw=()=>{cut.innerHTML=lockerSVG([])+placeHeroes(alive(),{left:14,right:86})+'<div id="cutT">Раздевалка · экипировка</div><div id="bub"></div>';
+  const owner=id=>alive().find(k=>S.gear[k]===id);
+  const draw=()=>{cut.innerHTML=lockerSVG(S.deadOrder)+placeHeroes(alive(),{left:14,right:86})+`<div id="cutT">Раздевалка · коробка потеряшек</div><div id="bub"></div>${first?'<svg viewBox="0 0 100 60" style="position:absolute;left:1%;bottom:1%;width:11%;z-index:2"><path d="M4 20 h92 v38 h-92Z" fill="#c8964e"/><path d="M4 20 l14 -16 h64 l14 16Z" fill="#a8743f"/><text x="50" y="44" text-anchor="middle" font-family="Russo One" font-size="11" fill="#3a2410">ПОТЕРЯШКИ</text></svg>':''}`;
     alive().forEach(k=>$('#ch-'+k).classList.toggle('dim',k!==cur));};
   const say=(k,t)=>{const el=$('#ch-'+k);if(!el)return;const x=parseFloat(el.style.left),bx=clamp(x,24,76);$('#bub').innerHTML=`<div class="bubble" style="left:${bx}%;--tx:${clamp(50+(x-bx)*4,12,88)}%"><b>${N(k)}</b>${t}</div>`};
   const ui=(quip)=>{
     draw();if(quip)say(cur,quip);
-    const left=S.money,mv=S.day<7?MOVES[S.day]:FINAL[0];
+    const mv=S.day<7?MOVES[S.day]:FINAL[0];
     const bad=GEAR.filter(g=>MIS[g.id]&&MIS[g.id].moves.includes(mv.a)).map(g=>g.n);
     const good=GEAR.filter(g=>!(MIS[g.id]&&MIS[g.id].moves.includes(mv.a))&&((g.bonus&&g.bonus(mv)>0)||mv.parts.some(pt=>g.prot[pt]))).map(g=>g.n);
-    const tabs=`<div class="spot">Кого экипируем: ${alive().map(k=>`<button data-h="${k}" class="${k===cur?'on':''}">${N(k)}${S.gear[k]?' ✓':''}</button>`).join('')}</div>`;
-    const chips=`<div class="chips">${GEAR.map(g=>{const mine=S.gear[cur]===g.id,f=free(g.id),own=g.price&&f>0,can=mine||own||g.price<=left;
-      const tag=g.price===0?'бесплатно':own?`на складе: ${f}`:g.price.toLocaleString('ru-RU')+' ₽';
+    const tabs=`<div class="spot">Кого наряжаем: ${alive().map(k=>`<button data-h="${k}" class="${k===cur?'on':''}">${N(k)}${S.gear[k]&&S.gear[k]!=='none'?' ✓':''}</button>`).join('')}</div>`;
+    const chips=`<div class="chips">${GEAR.map(g=>{const mine=S.gear[cur]===g.id,o=g.id!=='none'&&owner(g.id);
+      const tag=g.id==='none'?'':o&&o!==cur?` · сейчас у: ${N(o)} (забрать)`:'';
       const warn=MIS[g.id]&&MIS[g.id].moves.includes(mv.a)?' ⚠':(good.includes(g.n)?' ✔':'');
-      return `<button data-g="${g.id}" class="${mine?'on':''}" ${can?'':'disabled style="opacity:.4"'}>${g.n}${warn} · ${tag}<small>${g.d}</small></button>`}).join('')}</div>`;
-    story('Экипировка',[`Касса команды: <b style="color:${left<1000?'#ff9a92':'#9ff0bd'}">${left.toLocaleString('ru-RU')} ₽</b>. Купленное остаётся на складе — между тренировками вещи можно передавать друг другу. Каждому — одна вещь.`,
-      {t:`${S.day<7?'Ближайшая тренировка':'Соревнования, первый комплекс'}: <b>${mv.N}</b>. ✔ пригодится: ${good.join(', ')||'—'}. ⚠ будет мешать: ${bad.join(', ')||'—'}.`,c:'warn'},
-      {t:`Выбираем для: ${N(cur)}. ${S.gear[cur]?'Сейчас: '+GBY[S.gear[cur]].n+'.':'Пока ничего.'}`,c:'big'}],
-      [{t:S.day<7&&S.day>0||S.day>=7?'Готово':'В зал! Начинаем тренировку',primary:1,f:finish}],tabs+chips);
+      return `<button data-g="${g.id}" class="${mine?'on':''}">${g.n}${warn}${tag}<small>${g.d}</small></button>`}).join('')}</div>`;
+    const intro=first?['Михалыч вытащил из кладовки коробку потеряшек: всё, что за годы забыли в Берлоге. «Разбирайте, — говорит. — Пользы ноль, зато красиво». Каждому — одна вещь, всё в одном экземпляре.']:['Коробка потеряшек снова открыта. Вещи можно передавать друг другу.'];
+    story('Коробка потеряшек',[...intro,
+      {t:`${S.day<7?'Ближайшая тренировка':'Соревнования, первый комплекс'}: <b>${mv.N}</b>. ✔ хоть как-то поможет: ${good.join(', ')||'—'}. ⚠ лучше не надевать: ${bad.join(', ')||'—'}.`,c:'warn'},
+      {t:`Наряжаем: ${N(cur)}. ${S.gear[cur]?'Сейчас: '+GBY[S.gear[cur]].n+'.':'Пока ничего.'}`,c:'big'}],
+      [{t:'Готово, пошли',primary:1,f:finish}],tabs+chips);
     $$('#story .spot button').forEach(b=>b.onclick=()=>{sClick();cur=b.dataset.h;ui()});
-    $$('#story .chips button').forEach(b=>b.onclick=()=>{if(b.disabled)return;sClick();const g=b.dataset.g;
+    $$('#story .chips button').forEach(b=>b.onclick=()=>{sClick();const g=b.dataset.g;
       if(S.gear[cur]===g){delete S.gear[cur];ui();return}
-      if(GBY[g].price&&free(g)<=0){S.money-=GBY[g].price;S.inv[g]=(S.inv[g]||0)+1;tone(1200,.08,'square',.04);tone(1600,.1,'square',.04,.08)}
-      S.gear[cur]=g;const q=GBY[g].q;const nx=alive().find(k=>!S.gear[k]);
-      ui(q);if(nx&&nx!==cur){setTimeout(()=>{if($('#cutT')&&$('#cutT').textContent.includes('экипировка')){cur=nx;ui()}},1400)}});
+      const o=g!=='none'&&owner(g);if(o&&o!==cur)delete S.gear[o];
+      S.gear[cur]=g;const nx=alive().find(k=>!S.gear[k]);
+      ui(GBY[g].q);if(nx&&nx!==cur){setTimeout(()=>{if($('#cutT')&&$('#cutT').textContent.includes('потеряшек')){cur=nx;ui()}},1500)}});
   };
-  const first=!S.geared;
   const finish=()=>{
     if(!first){closeCut();return next()}
     S.geared=1;
-    const lines=[];
-    if(ORDER.some(k=>S.gear[k]==='helmet')){mor(1);lines.push('Весь зал ржёт над велосипедным шлемом. Дух команды +1.')}
-    const nn=ORDER.filter(k=>!S.gear[k]||S.gear[k]==='none');if(nn.length){mor(1);lines.push(`${nn.map(N).join(', ')} — без экипировки. «Неистовым она не нужна». Дух +1.`)}
-    if(ORDER.some(k=>S.gear[k]==='lucky'))lines.push('В раздевалке стоит запах счастливых трусов. Открыли окно.');
-    const left=S.money;if(left>=2000){lines.push(`Сэкономили ${left.toLocaleString('ru-RU')} ₽. Михалыч купит на них пельменей для застолья.`)}
+    const lines=[],has=id=>alive().some(k=>S.gear[k]===id);
+    if(has('tee')){mor(2);lines.push('Футболку «Не толстый, а массонабор» весь зал разглядывал пять минут. Дух команды +2.')}
+    if(has('medal')){mor(1);lines.push('Михалыч увидел медальон со своим портретом и молча вытер слезу. Дух +1.')}
+    if(has('lucky'))lines.push('В раздевалке запахло счастливыми трусами. Открыли окно. Не помогло.');
+    if(has('boots'))lines.push('Резиновые сапоги скрипят на каждом шаге. Это будет долгий день.');
+    const nn=alive().filter(k=>!S.gear[k]||S.gear[k]==='none');if(nn.length){mor(1);lines.push(`${nn.map(N).join(', ')} — без всего: «Неистовым экипировка не нужна». Дух +1.`)}
     closeCut();
     if(!lines.length)return next();
-    story('Раздевалка',lines,[{t:'В зал!',primary:1,f:next}]);
+    story('Раздевалка',lines,[{t:'Дальше',primary:1,f:next}]);
   };
   ui();
 }
@@ -638,7 +641,7 @@ function dayMenu(back=[]){
   const gr=!S.dead.grisha;
   const bad=alive().filter(k=>misOf(k,m)).map(k=>`${N(k)} (${GBY[S.gear[k]].n})`);
   story('Тренер Михалыч',[`«${m.coach}»`,...back.map(t=>({t,c:'warn'})),...(bad.length?[{t:`⚠ Экипировка не по делу: ${bad.join(', ')}. Можно переодеться.`,c:'warn'}]:[]),{t:'Сначала — разминка. Как начинаем день?',c:'big'}],[
-    {t:'Переодеться (экипировка)',d:`касса: ${S.money.toLocaleString('ru-RU')} ₽, вещи со склада бесплатно`,f:()=>gearScreen(()=>dayMenu())},
+    ...(S.geared?[{t:'Переодеться (коробка потеряшек)',d:'передать вещи друг другу под сегодняшнее движение',f:()=>gearScreen(()=>dayMenu())}]:[]),
     {t:gr?'Полная разминка по методичке Гриши':'Полная разминка Михалыча',d:'риск травм сегодня −6%, но скучно: −1 дух',f:()=>{S.warm=-.06;mor(-1);attempt()}},
     {t:'Обычная разминка',d:'без бонусов и штрафов',f:()=>{attempt()}},
     {t:'Без разминки, сразу в бой',d:'риск травм сегодня +9%, зато весело: +1 дух',f:()=>{S.warm=.09;mor(1);attempt()}},
@@ -697,7 +700,7 @@ function resolve(k,ap,spot){
   const r=chanceOf(k,m,ap,final,spot);
   const xr=Math.random();let ok=chance(r.p),hurtRoll=xr<r.inj,saved=!hurtRoll&&xr<r.injRaw,mis='',spotHurt=false,gearTxt='',forcePart=null;
   const G=GBY[S.gear[k]];
-  if(S.gear[k]==='ali'&&(m.parts.includes('back')||m.t==='power')&&chance(.3)){S.gear[k]=null;S.inv.ali=Math.max(0,(S.inv.ali||1)-1);hurtRoll=true;saved=false;forcePart='back';gearTxt='Пояс с распродажи лопнул с громким «пух» прямо посреди подхода. Спина осталась без поддержки.'}
+  if(S.gear[k]==='ali'&&(m.parts.includes('back')||m.t==='power')&&chance(.3)){S.gear[k]=null;hurtRoll=true;saved=false;forcePart='back';gearTxt='Пояс с распродажи лопнул с громким «пух» прямо посреди подхода. Спина осталась без поддержки.'}
   const MM=misOf(k,m);
   if(!gearTxt&&MM&&chance(.4)){gearTxt=pick(MM.t).replace('{n}',H[k].n);ok=false;saved=false;
     if(MM.part){hurtRoll=true;forcePart=MM.part}else{mor(1);if(S.gear[k]==='lucky'){S.gear[k]=null;gearTxt+=' Счастливых трусов больше нет. Дух команды +1 от хохота.'}}}
@@ -715,7 +718,7 @@ function resolve(k,ap,spot){
     if(mis)paras.push({t:mis,c:'warn'});
     if(gearTxt)paras.push({t:gearTxt,c:'warn'});
     if(hurtRoll&&S.gear[k]==='tape'&&!S.gearUsed[k]){S.gearUsed[k]=1;hurtRoll=false;paras.push({t:`Что-то хрустнуло, но тейп принял удар на себя. ${H[k].n} цел. Тейп — нет.`,c:'res'})}
-    if(saved&&G)paras.push({t:`${G.n} спас${G.id==='knee'||G.id==='socks'||G.id==='grips'||G.id==='wraps'?'ли':''} от травмы. Михалыч не зря потратил деньги.`,c:'res'});
+    if(saved&&G)paras.push({t:`Чуть не травмировался, но спасла экипировка: ${G.n.toLowerCase()}. Кто бы мог подумать.`,c:'res'});
     if(hurtRoll){
       const ws=m.parts.map(pt=>1-((G&&G.prot[pt])||0)*.85);let tw=Math.random()*ws.reduce((a,b)=>a+b,0);part=m.parts[m.parts.length-1];for(let i=0;i<ws.length;i++){tw-=ws[i];if(tw<=0){part=m.parts[i];break}}
       if(forcePart)part=forcePart;const sev=ap==='max'&&chance(.4)?2:1;
@@ -845,6 +848,7 @@ function endDay(){
   S.tech=0;S.rage=0;S.day++;
   if(guard())return;
   if(S.day>=7)return finalIntro0();
+  if(S.day===2&&!S.geared)return gearScreen(()=>cutscene(()=>eventPhase()));
   cutscene(()=>eventPhase());
 }
 function eventPhase(){
@@ -1146,7 +1150,7 @@ function finalIntro(){
   for(const k of alive()){S.rest[k]=0;S.pill[k]=0}
   S.final.done=-1;
   story('Михалыч',['«Ну что, неистовые. Соревнования «Битва в Берлоге». Против нас — команда фитнес-клуба «Гламур». У них одинаковые футболки и смузи. У нас — то, что осталось. В гипсе, но осталось».',
-    {t:`В строю: ${alive().length} из 5. Освоено движений: ${S.learned.length} из 7. Три комплекса — на каждый выставляешь одного. Старые травмы мешают и здесь.`,c:'big'}],[{t:'На помост',primary:1,f:finalRound},{t:'Сначала переодеться',d:`касса: ${S.money.toLocaleString('ru-RU')} ₽`,f:()=>gearScreen(finalIntro)}]);
+    {t:`В строю: ${alive().length} из 5. Освоено движений: ${S.learned.length} из 7. Три комплекса — на каждый выставляешь одного. Старые травмы мешают и здесь.`,c:'big'}],[{t:'На помост',primary:1,f:finalRound},...(S.geared?[{t:'Сначала переодеться',d:'коробка потеряшек',f:()=>gearScreen(finalIntro)}]:[])]);
 }
 function finalRound(){
   const r=S.final.r,m=FINAL[r];
