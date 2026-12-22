@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Приключения неистовых</title>
-<meta name="claude:search" content="Пошаговая игра с чёрным юмором про пятерых друзей из зала «Берлога», которые осваивают кроссфит-движения. Игрок выбирает разминку, кто идёт на подход, как и кто страхует, лечит травмы колена, спины, плеча, запястья, голеностопа и головы — бинты, гипс и костыли видны на героях. Герои выбывают от травм, таблеток или уходят сами; у каждого героя своя способность; события с рискованными решениями, новогодние события; соревнования против «Гламура» и его капитана Эдика; ежедневный «Комплекс дня» с общей таблицей; медкарта команды картинкой; двенадцать финалов и их галерея; сохранение партии.">
+<meta name="claude:search" content="Пошаговая игра с чёрным юмором про семерых друзей из зала «Берлога», которые осваивают кроссфит-движения. Игрок выбирает разминку, кто идёт на подход, как и кто страхует, лечит травмы колена, спины, плеча, запястья, голеностопа и головы — бинты, гипс и костыли видны на героях. Герои выбывают от травм, таблеток или уходят сами; у каждого героя своя способность; события с рискованными решениями, новогодние события; соревнования против «Гламура» и его капитана Эдика; семь героев-фигурок с большими головами, включая новичков Федота и Тёмика; ежедневный «Комплекс дня» с общей таблицей; медкарта команды картинкой; четырнадцать финалов и их галерея; сохранение партии.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -29,7 +29,7 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 #title{justify-content:center;text-align:center;gap:14px;background:radial-gradient(90% 60% at 50% 20%,#3a1512 0%,var(--bg) 70%)}
 #title h1{font-size:clamp(42px,9vw,96px);color:#fff;text-shadow:0 0 18px var(--red),0 0 40px #ff3b2f88}
 #title .sub{max-width:660px;color:#e4dfd8;margin:0}
-#lineup{width:min(900px,100%);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:end}
+#lineup{width:min(1000px,100%);display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end}
 #lineup div{text-align:center;font-size:13px;color:var(--mute)}
 #lineup b{display:block;color:#fff;font:15px "Russo One",sans-serif}
 #lineup svg{width:100%;height:auto}
@@ -46,7 +46,7 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 </style>
 <section class="screen on" id="title">
   <h1>Приключения неистовых</h1>
-  <p class="sub">Пятеро из зала «Берлога» осваивают кроссфит. Тренер Михалыч верит в них. Зря. Ты решаешь всё: как размяться, кто идёт на подход, кто страхует, как лечить. Травмы копятся, бинты не снимаются, кто-то может просто встать и уйти. А между комплексами на соревнованиях — баня и застолье. Не все переживут и это.</p>
+  <p class="sub">Семеро из зала «Берлога» осваивают кроссфит. Тренер Михалыч верит в них. Зря. Ты решаешь всё: как размяться, кто идёт на подход, кто страхует, как лечить. Травмы копятся, бинты не снимаются, кто-то может просто встать и уйти. А между комплексами на соревнованиях — баня и застолье. Не все переживут и это.</p>
   <div class="tbtns"><button class="btn" id="cont" hidden>Продолжить</button><button class="btn" id="start">Погнали</button><button class="btn ghost" id="daily">Комплекс дня</button></div>
   <div class="tbtns"><button class="btn ghost" id="toBoard">Таблица неистовых</button><button class="btn ghost" id="toGal">Финалы</button><button class="btn ghost sndB" aria-label="Звук">🔊</button></div>
   <p class="news" id="news"></p>
@@ -161,14 +161,14 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .spot{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:2px 0 8px;font-size:14px;color:var(--mute)}
 .spot button{min-height:34px;padding:2px 10px;font-size:14px;font-weight:600;background:#2b2b31;border:1px solid #ffffff22}
 .spot button.on{background:var(--red);border-color:var(--red);color:#fff}
-.team{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-content:start}
+.team{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-content:start}
 .card{background:#1f1f23;border:2px solid #ffffff1a;border-radius:12px;padding:6px 4px 8px;text-align:center;position:relative;transition:transform .15s,border-color .15s}
 .card svg{width:100%;height:auto;max-height:128px}
 .card b{display:block;font:15px "Russo One",sans-serif}
 .card .hp{color:var(--red);font-size:14px;letter-spacing:1px}
 .card .inj{font-size:11px;font-weight:600;color:#ff9a92;line-height:1.25;min-height:1.25em}
 .card .gr{font-size:10.5px;font-weight:700;color:#f5c04a;line-height:1.2}
-.card .st{font-size:11.5px;color:var(--mute);line-height:1.2;min-height:2.4em}
+.card .st{font-size:11px;color:#ffb3a8;line-height:1.2}
 .card.pick{border-color:var(--red);cursor:pointer;box-shadow:0 0 0 3px #ff3b2f33}
 .card.pick:hover{transform:translateY(-4px)}
 .card.off{opacity:.38}
@@ -194,7 +194,7 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .alive{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;width:min(900px,100%)}
 .alive div{width:130px;font-size:12.5px;color:#ff9a92;line-height:1.25}
 .alive b{display:block;color:#fff;font:16px "Russo One",sans-serif;margin-top:2px}
-.alive svg{width:100%;height:auto}
+.alive svg{width:100%;height:auto;overflow:visible}
 .stats{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;color:var(--mute)}
 .stats b{color:#fff;font:22px "Russo One",sans-serif;display:block}
 </style>
@@ -262,7 +262,7 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .tbtns .btn small{display:block;font-weight:600;font-size:12px;opacity:.75;margin-top:1px}
 .news{color:#ffb3a8;font-size:14px;margin:0;max-width:660px}
 #lineup .abl{display:block;margin-top:3px;font-weight:700;font-size:12.5px;color:#8fd3ff}
-.card .abl{font-size:10.5px;font-weight:700;color:#8fd3ff;line-height:1.2}
+.card .abl{font-size:10.5px;font-weight:700;color:#8fd3ff;line-height:1.2}.card .abl i{font-style:normal}
 .hbtn{display:flex;gap:6px;flex:none}
 .dscore{display:flex;flex-direction:column;align-items:center;gap:2px;background:#1f2a38;border:1px solid #8fd3ff44;border-radius:14px;padding:10px 18px;color:#cfe4ff;font-size:14px}
 .dscore b{font:clamp(30px,6vw,44px) "Russo One",sans-serif;color:#8fd3ff;line-height:1}
@@ -286,12 +286,22 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
  .moves i{white-space:nowrap;flex:none}
  .card svg{max-height:84px}
  .card .gr{display:none}
+ .team{gap:4px}
+ .card{padding:4px 1px 6px}
+ .card b{font-size:12px}
+ .card .hp{font-size:10px;letter-spacing:0}
+ .card .inj{font-size:9px}
+ .card .abl{font-size:12px}
+ .card .abl i{display:none}
  .story{padding:12px 14px}
  .story p{font-size:16px}
 }
 @media(max-width:600px){
  #title{justify-content:flex-start;padding-top:22px}
+ .meter{font-size:12.5px;gap:6px;flex:none}
+ .meter .bar{width:58px}
  #title .sub{font-size:15px}
+ #lineup{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:14px}
  #lineup div{font-size:11px;overflow-wrap:anywhere;hyphens:auto}
  #lineup .abl{font-size:10.5px}
 }
@@ -305,7 +315,7 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const fillM=(t,m)=>t.replace(/(^|[.!?…»]\s+)\{m\}/g,(a,p)=>p+cap(m.n)).replace(/\{m\}/g,m.n);
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const NEND=12;
+const NEND=14;
 let ENDS=[];try{ENDS=JSON.parse(localStorage.getItem('neist-ends2'))||[]}catch(e){}
 
 /* ---------- звук и вибрация ---------- */
@@ -324,17 +334,29 @@ const sClick=()=>{try{TG&&TG.HapticFeedback.selectionChanged()}catch(e){}tone(88
 
 /* ---------- герои ---------- */
 const H={
- leha:{n:'Лёха',trait:'Вечно что-то болит или отказывает',c:{skin:'#eab48c',hair:'#6b4a2c',top:'#2f3b2c',shorts:'#151515',legs:'#151515',shoe:'#2a2a2a',sole:'#e8e8e8',lace:'#999',sock:'#111',stripe:'#2a2a2a'},opt:{tee:1,tights:1,smile:1}},
- tema:{n:'Тёма',trait:'Ловит мутного, падает на одно колено',c:{skin:'#d9a07a',hair:'#1c1c1c',shorts:'#5a7ab8',shoe:'#2a2a2a',sole:'#ddd',lace:'#888',sock:'#d8e03a',stripe:'#2f4f8a'},opt:{beard:1,beanie:'#3a3d44',tattoo:1,wraps:1}},
- sanya:{n:'Саня',trait:'Пытается пахать. Не всегда получается',c:{skin:'#efbd96',hair:'#7a4a24',shorts:'#151515',shoe:'#d8d8d8',sole:'#e86a8a',lace:'#fff',sock:'#f0f0f0',stripe:'#e8e8e8'},opt:{sleeves:1}},
- dima:{n:'Дима',trait:'Упоротый. Херачит до талого',c:{skin:'#d4a07a',hair:'#141414',shorts:'#2f6fd8',shoe:'#cfcfcf',sole:'#fff',lace:'#888',sock:'#222',stripe:'#1f4fa8'},opt:{stubble:1,sleeves:1}},
- grisha:{n:'Гриша',trait:'Интеллектуал. Всё по технике',c:{skin:'#e0ad86',hair:'#161616',top:'#1f4f8a',shorts:'#151515',shoe:'#2a2a2a',sole:'#fff',lace:'#aaa',sock:'#ddd',stripe:'#333'},opt:{tee:1,sleeves:1,serious:1}},
+ leha:{n:'Лёха',trait:'Вечно что-то болит или отказывает',c:{skin:'#eaa880',hair:'#4a2e1c',top:'#5b6b3a',logo:'chev',shorts:'#1a1a1c',slen:130,legs:'#161618',sock:null,shoe:'#7a4a26',sole:'#3a2414',boot:1},opt:{hair:'fade',beard:'short',mouth:'neutral'}},
+ tema:{n:'Тёма',trait:'Ловит мутного, падает на одно колено',c:{skin:'#d9966a',hair:'#3a2618',shorts:'#34477a',draw:1,sock:'#f2d22a',shoe:'#26304a',sole:'#e8e8e8'},opt:{hair:'bandana',beard:'full',mouth:'neutral',tatArm:1,tatLeg:1,wraps:1}},
+ sanya:{n:'Саня',trait:'Пытается пахать. Не всегда получается',c:{skin:'#f0b088',hair:'#6e3d1e',shorts:'#151517',sock:'#f2d22a',shoe:'#f4f4f4',sole:'#ff7aa8',ksl:'#151517',band:'#2f5fd8'},opt:{hair:'wavy',mouth:'grin'}},
+ dima:{n:'Дима',trait:'Упоротый. Херачит до талого',c:{skin:'#d4925e',hair:'#2a1c14',shorts:'#1f6fe8',sock:'#151517',sockH:134,sockStripe:'#f4f4f4',shoe:'#f4f4f4',sole:'#ff8a2a'},opt:{hair:'buzz',beard:'short',mouth:'grin',tatBand:1}},
+ grisha:{n:'Гриша',trait:'Интеллектуал. Всё по технике',c:{skin:'#eaae88',hair:'#2c2a2c',grey:'#a4a2a6',top:'#16213a',logo:'stripes',shorts:'#151517',sock:'#9a9a9e',shoe:'#1c1c20',sole:'#e8e8e8'},opt:{hair:'sideswept',mouth:'serious'}},
+ fedot:{n:'Федот',trait:'Техника — эталон. На многоповторке сдыхает',c:{skin:'#efb08a',hair:'#c99a52',top:'#16213a',logo:'bear',shorts:'#5d6b7c',camoShorts:1,slen:134,sock:'#151517',ksl:'#151517',shoe:'#1c1c20',sole:'#d8342b'},opt:{hair:'spiky',beard:'stubble',mouth:'neutral'}},
+ temik:{n:'Тёмик',trait:'Не путать с Тёмой. Силён, но гибок как шкаф',c:{skin:'#f0b48c',hair:'#6e3f20',top:'#5d6b7c',camoTop:1,shorts:'#151517',sock:'#8fd0f0',sockH:140,shoe:'#1c1c20',sole:'#d8342b'},opt:{hair:'quiff',mouth:'smile'}},
 };
-H.glam={n:'Эдик',trait:'Капитан «Гламура»',c:{skin:'#f0c4a0',hair:'#d8b878',top:'#ff6fb8',shorts:'#f4f1ea',shoe:'#fafafa',sole:'#ff6fb8',lace:'#ff9fd0',sock:'#fff',stripe:'#ff9fd0'},opt:{tee:1,smile:1}};
-const GLAMX='<path d="M86 106 L99 38" stroke="#ddd" stroke-width="2.2" stroke-linecap="round"/><rect x="93" y="24" width="13" height="20" rx="2.5" fill="#222" transform="rotate(12 99 34)"/><g transform="translate(7 94)"><path d="M0 0 h14 l-2 19 h-10Z" fill="#9fd860" opacity=".92"/><path d="M9 0 l4 -11" stroke="#ff6fb8" stroke-width="2"/></g>';
-const ORDER=['leha','tema','sanya','dima','grisha'];
+H.glam={n:'Эдик',trait:'Капитан «Гламура»',c:{skin:'#f2c2a0',hair:'#e2c070',top:'#ff6fb8',shorts:'#f4f1ea',sock:'#fff',shoe:'#fafafa',sole:'#ff6fb8'},opt:{hair:'glam',mouth:'smile'}};
+const GLAMX='<path d="M80 104 L96 36" stroke="#ddd" stroke-width="2.4" stroke-linecap="round"/><rect x="90" y="20" width="14" height="22" rx="3" fill="#222" transform="rotate(14 97 31)"/><g transform="translate(14 92)"><path d="M0 0 h15 l-2 20 h-11Z" fill="#9fd860" opacity=".92"/><path d="M9 0 l4 -12" stroke="#ff6fb8" stroke-width="2.2"/></g>';
+const ORDER=['leha','tema','sanya','dima','grisha','fedot','temik'];
+const PART_POS0={knee:[43,83],back:[53,55],shoulder:[75,45],wrist:[80,63],ankle:[43,93],head:[53,24]};
+
+/* лоскуты камуфляжа: детерминированно, без clipPath */
+function camo(x0,y0,x1,y1,seed,cols=['#3e4a58','#7d8fa2','#2c3440','#9aa8b8']){
+  let o='',s=seed*9301+49297;const r=()=>{s=(s*9301+49297)%233280;return s/233280};
+  for(let y=y0;y<y1;y+=4)for(let x=x0;x<x1;x+=4){const v=r();if(v<.42)continue;const w=r()<.35?8:4;o+=`<rect x="${x}" y="${y}" width="${Math.min(w,x1-x)}" height="4" fill="${cols[Math.floor(v*7)%cols.length]}"/>`}
+  return o;
+}
+const TORSO='M30 66 Q50 62 70 66 Q75 68 74.5 76 L72 105 Q50 108 28 105 L25.5 76 Q25 68 30 66Z';
+const TEE=(col,inner='')=>`<path d="${TORSO}" fill="${col}"/><path d="M30 66 Q18 68 17 82 L26 86 L27 74Z M70 66 Q82 68 83 82 L74 86 L73 74Z" fill="${col}"/>${inner}<path d="M64 68 Q74 70 74.5 76 L72 105 Q66 107 61 106 Q66 86 64 68Z" fill="#000" opacity=".13"/><path d="M42 65 Q50 72 58 65" stroke="${shade(col,-30)}" stroke-width="2.6" fill="none"/>`;
 const PARTS={knee:'колено',back:'спина',shoulder:'плечо',wrist:'запястье',ankle:'голеностоп',head:'голова'};
-const PART_POS={knee:[38,81],back:[50,60],shoulder:[74,37],wrist:[86,57],ankle:[38,93],head:[50,17]};
+const PART_POS=PART_POS0;
 const PART_TXT={
  knee:['колено щёлкнуло и ушло в сторону','мениск передал пламенный привет','колено сложилось не в ту сторону — на полсекунды, но этого хватило'],
  back:['поясницу прострелило — застыл буквой «Г»','спину заклинило намертво, разогнуться не может','в пояснице что-то хрустнуло, как сухая ветка'],
@@ -345,13 +367,13 @@ const PART_TXT={
 };
 function injGear(inj){
   let o='',crutch=false;
-  if(inj.knee){o+='<rect x="30" y="133" width="17" height="15" rx="4" fill="#f4f1ea" stroke="#c9c1b3"/><path d="M31 137 h15 M31 141 h15 M31 145 h15" stroke="#d9d2c4"/>';if(inj.knee>=2){o+='<rect x="29" y="128" width="19" height="25" rx="5" fill="none" stroke="#2f4f8a" stroke-width="3"/><circle cx="31" cy="140" r="2.5" fill="#99a"/><circle cx="46" cy="140" r="2.5" fill="#99a"/>';crutch=true}}
-  if(inj.ankle){o+='<path d="M27 148 h21 v18 h-25 Z" fill="#f4f1ea" stroke="#c9c1b3"/><path d="M29 154 h17 M29 160 h17" stroke="#d9d2c4"/>';crutch=true}
-  if(inj.back){o+='<path d="M30 96 L46 110 M54 110 L70 96" stroke="#ff4f86" stroke-width="5" opacity=".9"/><path d="M33 88 L67 88" stroke="#3aa0ff" stroke-width="4" opacity=".85"/>';if(inj.back>=2)o+='<rect x="26" y="98" width="48" height="12" rx="3" fill="#3a3a44" opacity=".9"/>'}
-  if(inj.shoulder){o+='<path d="M58 50 L92 92 L62 108 Z" fill="#f4f1ea" stroke="#c9c1b3"/><path d="M58 50 L40 58" stroke="#f4f1ea" stroke-width="4"/>';if(inj.shoulder>=2)o+='<path d="M64 58 L80 76" stroke="#c9c1b3" stroke-width="2" stroke-dasharray="3 3"/>'}
-  if(inj.wrist){o+=`<rect x="79" y="${inj.shoulder?86:88}" width="14" height="${inj.wrist>=2?24:18}" rx="4" fill="#f4f1ea" stroke="#c9c1b3"/><path d="M82 95 q3 3 7 0 M82 101 l7 2" stroke="#3a6fd8" stroke-width="1.2" fill="none"/>`}
-  if(inj.head){o+='<path d="M32 21 Q50 12 68 21 L68 28 Q50 19 32 28Z" fill="#f4f1ea" stroke="#c9c1b3"/><path d="M58 18 l4 4 M62 18 l-4 4" stroke="#d8342b" stroke-width="1.6"/>';if(inj.head>=2)o+='<ellipse cx="57" cy="28" rx="6" ry="5" fill="#6a4a9a" opacity=".55"/><rect x="40" y="36" width="9" height="4" rx="1" fill="#f4d9b0" transform="rotate(-20 44 38)"/>'}
-  if(crutch)o=`<path d="M8 70 L5 166" stroke="#8a8f99" stroke-width="3.5" stroke-linecap="round"/><rect x="1" y="64" width="14" height="6" rx="2" fill="#5a5f69"/><rect x="3" y="100" width="9" height="4" rx="1" fill="#5a5f69"/>`+o;
+  if(inj.knee){o+='<rect x="31.5" y="131" width="17" height="14" rx="4" fill="#f4f1ea" stroke="#c9c1b3"/><path d="M33 135 h14 M33 139 h14 M33 143 h14" stroke="#d9d2c4"/>';if(inj.knee>=2){o+='<rect x="30" y="126" width="20" height="24" rx="5" fill="none" stroke="#2f4f8a" stroke-width="3"/><circle cx="32" cy="138" r="2.5" fill="#99a"/><circle cx="48" cy="138" r="2.5" fill="#99a"/>';crutch=true}}
+  if(inj.ankle){o+='<path d="M30 146 h20 v18 h-23 Z" fill="#f4f1ea" stroke="#c9c1b3"/><path d="M31 151 h17 M31 156 h17 M31 161 h17" stroke="#d9d2c4"/>';crutch=true}
+  if(inj.back){o+='<path d="M32 84 L46 98 M54 98 L68 84" stroke="#ff4f86" stroke-width="5" opacity=".9"/><path d="M33 78 L67 78" stroke="#3aa0ff" stroke-width="4" opacity=".85"/>';if(inj.back>=2)o+='<rect x="27" y="96" width="46" height="11" rx="3" fill="#3a3a44" opacity=".92"/>'}
+  if(inj.shoulder){o+='<path d="M60 66 L90 100 L64 110 Z" fill="#f4f1ea" stroke="#c9c1b3"/><path d="M60 66 L42 70" stroke="#f4f1ea" stroke-width="4"/>';if(inj.shoulder>=2)o+='<path d="M66 74 L80 90" stroke="#c9c1b3" stroke-width="2" stroke-dasharray="3 3"/>'}
+  if(inj.wrist){o+=`<rect x="71" y="${inj.shoulder?92:94}" width="15" height="${inj.wrist>=2?20:15}" rx="4" fill="#f4f1ea" stroke="#c9c1b3"/><path d="M74 99 q3 3 8 0 M74 105 l8 2" stroke="#3a6fd8" stroke-width="1.2" fill="none"/>`}
+  if(inj.head){o+='<path d="M20 20 Q50 6 80 20 L80 28 Q50 15 20 28Z" fill="#f4f1ea" stroke="#c9c1b3"/><path d="M66 15 l5 5 M71 15 l-5 5" stroke="#d8342b" stroke-width="1.8"/>';if(inj.head>=2)o+='<ellipse cx="65" cy="44" rx="7" ry="5.5" fill="#6a4a9a" opacity=".5"/><rect x="28" y="44" width="11" height="5" rx="1.2" fill="#f4d9b0" transform="rotate(-20 33 46)"/>'}
+  if(crutch)o=`<path d="M7 74 L4 166" stroke="#8a8f99" stroke-width="3.5" stroke-linecap="round"/><rect x="0" y="68" width="15" height="6" rx="2" fill="#5a5f69"/><rect x="2" y="106" width="9" height="4" rx="1" fill="#5a5f69"/>`+o;
   return o;
 }
 /* ---------- экипировка ---------- */
@@ -388,88 +410,238 @@ const misOf=(k,m)=>{const g=S.gear[k],x=g&&MIS[g];return x&&x.moves.includes(m.a
 let curGear={};
 function gearSVG(id){
   switch(id){
-   case 'lucky':return '<path d="M27 107 L73 107 L75 132 L53.5 133.5 L50 123 L46.5 133.5 L25 132Z" fill="#f4efe0"/>'+[[33,114],[45,118],[58,113],[67,121],[36,126],[62,128],[50,110]].map(([x,y])=>`<path d="M${x} ${y+1.5} l-2.5 -2.5 a1.4 1.4 0 0 1 2.5 -1.5 a1.4 1.4 0 0 1 2.5 1.5Z" fill="#d8342b"/>`).join('')+'<rect x="27" y="106" width="46" height="5" rx="1.5" fill="#d8342b"/>';
-   case 'woolsocks':return [32,55].map(x=>`<rect x="${x-.5}" y="131" width="14" height="29" rx="4" fill="#c8261c"/><rect x="${x-1}" y="130" width="15" height="5" rx="2" fill="#f4efe0"/><path d="M${x} 141 l3.5 -3 l3.5 3 l3.5 -3 l3 3 M${x} 150 l3.5 -3 l3.5 3 l3.5 -3 l3 3" stroke="#f4efe0" stroke-width="1.6" fill="none"/>`).join('');
-   case 'headband':return '<rect x="32" y="16.5" width="36" height="6" rx="3" fill="#d8342b"/><path d="M67 19 q9 2 13 11 M67 20 q6 7 5 15" stroke="#d8342b" stroke-width="3" fill="none" stroke-linecap="round"/>';
-   case 'ushanka':return '<path d="M30 23 Q30 3 50 3 Q70 3 70 23Z" fill="#7a5230"/><path d="M36 10 l3 4 M44 6 l2 5 M54 6 l-1 5 M62 9 l-3 4" stroke="#5a3818" stroke-width="1.2"/><rect x="28.5" y="18" width="43" height="8" rx="4" fill="#b8946a"/><path d="M29 22 q-5 11 0 22 h7 v-20Z M71 22 q5 11 0 22 h-7 v-20Z" fill="#b8946a"/><circle cx="50" cy="11" r="3.2" fill="#c0392b"/><path d="M48.5 9.5 l3 3 M51.5 9.5 l-3 3" stroke="#f5c04a" stroke-width="1"/>';
-   case 'boots':return [30,53].map(x=>`<path d="M${x} 137 h16 v21 q9 0 10 4 v5.5 h-27Z" fill="#2f8a3a"/><rect x="${x-1}" y="136" width="18" height="4" rx="1.5" fill="#1f6a2a"/><rect x="${x-1}" y="164" width="28" height="3.5" rx="1.5" fill="#1a4a1e"/>`).join('');
-   case 'robebelt':return '<rect x="25" y="102" width="50" height="7" rx="3.5" fill="#ff9fd0"/><path d="M50 105.5 q-11 -9 -13 2 q8 5 13 -2 q11 -9 13 2 q-8 5 -13 -2" fill="#ff6fb8"/><path d="M48 108 l-4 15 M52 108 l5 14" stroke="#ff9fd0" stroke-width="3.2" stroke-linecap="round"/><circle cx="44" cy="124" r="2.5" fill="#ff6fb8"/><circle cx="57" cy="123" r="2.5" fill="#ff6fb8"/>';
-   case 'goggles':return '<path d="M33 27.5 h34" stroke="#2f6fd8" stroke-width="2"/><ellipse cx="43" cy="28" rx="5.6" ry="4.6" fill="#8fd3ff" opacity=".75" stroke="#2f6fd8" stroke-width="2"/><ellipse cx="57" cy="28" rx="5.6" ry="4.6" fill="#8fd3ff" opacity=".75" stroke="#2f6fd8" stroke-width="2"/><ellipse cx="41.5" cy="26.5" rx="1.6" ry="1" fill="#fff"/><ellipse cx="55.5" cy="26.5" rx="1.6" ry="1" fill="#fff"/>';
-   case 'hardhat':return '<path d="M31 22 Q31 3.5 50 3.5 Q69 3.5 69 22Z" fill="#f5c400"/><rect x="27" y="19" width="46" height="5.5" rx="2.5" fill="#e0b000"/><path d="M50 4 v15 M42 6 v13 M58 6 v13" stroke="#e0b000" stroke-width="2.4"/><ellipse cx="41" cy="10" rx="4" ry="2" fill="#fff" opacity=".45"/>';
-   case 'floaties':return [18.5,81.5].map(x=>`<ellipse cx="${x}" cy="73" rx="10.5" ry="7.5" fill="#ff8a2a" stroke="#d86a1a" stroke-width="1.5"/><path d="M${x-10} 73 h20" stroke="#ffd27a" stroke-width="2"/><ellipse cx="${x-3}" cy="69.5" rx="3" ry="1.5" fill="#fff" opacity=".6"/>`).join('');
-   case 'gloves':return [14,86].map(x=>`<path d="M${x} 89 Q${x-1.5} 97 ${x} 104" stroke="#f5d020" stroke-width="12" stroke-linecap="round" fill="none"/><circle cx="${x}" cy="108" r="6.4" fill="#f5d020"/><rect x="${x-7}" y="86" width="14" height="5" rx="2" fill="#e0b800"/><path d="M${x-3} 111 v3 M${x} 112 v3 M${x+3} 111 v3" stroke="#e0b800" stroke-width="2" stroke-linecap="round"/>`).join('');
-   case 'medal':return '<path d="M40 52 Q50 76 60 52" stroke="#d8b24a" stroke-width="1.6" fill="none"/><circle cx="50" cy="75" r="7.5" fill="#d8b24a"/><circle cx="50" cy="75" r="5.4" fill="#f4efe0"/><circle cx="50" cy="73.5" r="2.2" fill="#c8946a"/><path d="M46.5 78.5 q3.5 -3 7 0" fill="#555"/><path d="M48 72.8 h1 M51 72.8 h1" stroke="#222" stroke-width=".8"/>';
-   case 'tee':return '<path d="M22 60 Q26 52 40 50 Q50 56 60 50 Q74 52 78 60 L75.5 111 Q50 115 24.5 111Z" fill="#f4f1ea"/><circle cx="24" cy="62" r="8.5" fill="#f4f1ea"/><circle cx="76" cy="62" r="8.5" fill="#f4f1ea"/><path d="M40 50 Q50 58.5 60 50" stroke="#cfc8bc" stroke-width="3" fill="none"/><text x="50" y="80" text-anchor="middle" font-family="Russo One,Impact,sans-serif" font-size="6" fill="#d8342b">НЕ ТОЛСТЫЙ,</text><text x="50" y="88" text-anchor="middle" font-family="Russo One,Impact,sans-serif" font-size="6" fill="#d8342b">А МАССОНАБОР</text>';
+   case 'lucky':return '<path d="M28 101 L72 101 L73 120 L53 122 L50 113 L47 122 L27 120Z" fill="#f4efe0"/>'+[[34,108],[45,111],[58,107],[66,114],[37,117],[62,118],[50,104]].map(([x,y])=>`<path d="M${x} ${y+1.5} l-2.5 -2.5 a1.4 1.4 0 0 1 2.5 -1.5 a1.4 1.4 0 0 1 2.5 1.5Z" fill="#d8342b"/>`).join('')+'<rect x="28" y="100" width="44" height="5" rx="1.5" fill="#d8342b"/>';
+   case 'woolsocks':return [33,53].map(x=>`<rect x="${x-.5}" y="133" width="15" height="27" rx="4" fill="#c8261c"/><rect x="${x-1}" y="132" width="16" height="5" rx="2" fill="#f4efe0"/><path d="M${x} 143 l3.5 -3 l3.5 3 l3.5 -3 l3.5 3 M${x} 151 l3.5 -3 l3.5 3 l3.5 -3 l3.5 3" stroke="#f4efe0" stroke-width="1.6" fill="none"/>`).join('');
+   case 'headband':return '<path d="M17 25 Q50 15 83 25 L83 32 Q50 22 17 32Z" fill="#d8342b"/><path d="M82 27 q10 2 14 12 M82 29 q6 8 4 16" stroke="#d8342b" stroke-width="3" fill="none" stroke-linecap="round"/>';
+   case 'ushanka':return '<path d="M14 30 Q12 -6 50 -6 Q88 -6 86 30Z" fill="#7a5230"/><path d="M26 6 l4 5 M40 0 l2 6 M58 0 l-1 6 M72 5 l-4 5" stroke="#5a3818" stroke-width="1.4"/><rect x="11" y="22" width="78" height="10" rx="5" fill="#b8946a"/><path d="M12 28 q-8 14 0 30 h9 v-28Z M88 28 q8 14 0 30 h-9 v-28Z" fill="#b8946a"/><circle cx="50" cy="10" r="4" fill="#c0392b"/><path d="M48 8 l4 4 M52 8 l-4 4" stroke="#f5c04a" stroke-width="1.2"/>';
+   case 'boots':return [32,53].map(x=>`<path d="M${x} 132 h16 v23 q10 0 11 5 v5 h-28Z" fill="#2f8a3a"/><rect x="${x-1}" y="131" width="18" height="4.5" rx="1.5" fill="#1f6a2a"/><rect x="${x-1}" y="163" width="29" height="3.5" rx="1.5" fill="#1a4a1e"/>`).join('');
+   case 'robebelt':return '<rect x="26" y="98" width="48" height="7" rx="3.5" fill="#ff9fd0"/><path d="M50 101.5 q-11 -9 -13 2 q8 5 13 -2 q11 -9 13 2 q-8 5 -13 -2" fill="#ff6fb8"/><path d="M48 104 l-4 15 M52 104 l5 14" stroke="#ff9fd0" stroke-width="3.2" stroke-linecap="round"/><circle cx="44" cy="120" r="2.6" fill="#ff6fb8"/><circle cx="57" cy="119" r="2.6" fill="#ff6fb8"/>';
+   case 'goggles':return '<path d="M18 40 h64" stroke="#2f6fd8" stroke-width="2.4"/><ellipse cx="37" cy="40" rx="8.5" ry="7.5" fill="#8fd3ff" opacity=".7" stroke="#2f6fd8" stroke-width="2.4"/><ellipse cx="63" cy="40" rx="8.5" ry="7.5" fill="#8fd3ff" opacity=".7" stroke="#2f6fd8" stroke-width="2.4"/><ellipse cx="34.5" cy="37.5" rx="2.4" ry="1.4" fill="#fff"/><ellipse cx="60.5" cy="37.5" rx="2.4" ry="1.4" fill="#fff"/>';
+   case 'hardhat':return '<path d="M16 26 Q16 -4 50 -4 Q84 -4 84 26Z" fill="#f5c400"/><rect x="11" y="22" width="78" height="7" rx="3" fill="#e0b000"/><path d="M50 -3 v25 M38 0 v22 M62 0 v22" stroke="#e0b000" stroke-width="2.6"/><ellipse cx="34" cy="7" rx="6" ry="3" fill="#fff" opacity=".45"/>';
+   case 'floaties':return [17,83].map(x=>`<ellipse cx="${x}" cy="80" rx="11" ry="8" fill="#ff8a2a" stroke="#d86a1a" stroke-width="1.5"/><path d="M${x-10.5} 80 h21" stroke="#ffd27a" stroke-width="2"/><ellipse cx="${x-3}" cy="76.5" rx="3" ry="1.5" fill="#fff" opacity=".6"/>`).join('');
+   case 'gloves':return [22,78].map(x=>`<circle cx="${x}" cy="105" r="7.6" fill="#f5d020"/><rect x="${x-7.5}" y="93" width="15" height="7" rx="2.5" fill="#e0b800"/><path d="M${x-3} 109 v3 M${x} 110 v3 M${x+3} 109 v3" stroke="#e0b800" stroke-width="2" stroke-linecap="round"/>`).join('');
+   case 'medal':return '<path d="M42 66 Q50 86 58 66" stroke="#d8b24a" stroke-width="1.8" fill="none"/><circle cx="50" cy="86" r="8" fill="#d8b24a"/><circle cx="50" cy="86" r="5.8" fill="#f4efe0"/><circle cx="50" cy="84.5" r="2.4" fill="#c8946a"/><path d="M46.5 89.5 q3.5 -3 7 0" fill="#555"/>';
+   case 'tee':return TEE('#f4f1ea')+'<text x="50" y="84" text-anchor="middle" font-family="Russo One,Impact,sans-serif" font-size="6.2" fill="#d8342b">НЕ ТОЛСТЫЙ,</text><text x="50" y="92" text-anchor="middle" font-family="Russo One,Impact,sans-serif" font-size="6.2" fill="#d8342b">А МАССОНАБОР</text>';
    default:return '';
   }
 }
 function shade(h,p){const n=parseInt(h.slice(1),16);const f=v=>Math.max(0,Math.min(255,Math.round(v+(p<0?v:255-v)*p/100)));return '#'+[n>>16,n>>8&255,n&255].map(v=>f(v).toString(16).padStart(2,'0')).join('')}
-function hero(k,mood='',inj={},extra=''){
-  const h=H[k],c=h.c,o=h.opt,sk=c.skin,skD=shade(sk,-24),skL=shade(sk,30);
-  const hurtAny=Object.keys(inj).length>0,sad=mood==='sad'||hurtAny,dz=mood==='dizzy';
-  const top=o.tee?c.top:null,topD=top?shade(top,-28):null;
-  /* ноги */
-  const legC=o.tights?c.legs:sk,legD=o.tights?shade(c.legs,35):skD;
-  const leg=x=>`<path d="M${x} 128 h14 v18 q0 6 -1.5 13 h-11 q-1.5 -7 -1.5 -13Z" fill="${legC}"/><path d="M${x+10.5} 138 q2.2 7 0 15" stroke="${legD}" stroke-width="1.8" fill="none" opacity=".75"/>${o.tights?`<path d="M${x+7} 130 v28" stroke="${legD}" stroke-width=".8" opacity=".6"/>`:''}`;
-  const sleeve=x=>`<rect x="${x-1}" y="134" width="16" height="13" rx="4" fill="#151515"/><path d="M${x+.5} 136.5 h13" stroke="#3a3a3a" stroke-width="1"/><path d="M${x+.5} 144.5 h13" stroke="#3a3a3a" stroke-width="1"/>`;
-  const sock=x=>`<rect x="${x}" y="152" width="13" height="8" rx="2" fill="${c.sock}"/>${k==='tema'?`<path d="M${x} 154.5 h13" stroke="#1a1a1a" stroke-width="1.2"/>`:''}`;
-  const shoe=x=>`<path d="M${x} 158.5 h19 q3 0 3.5 3.5 v3 h-24 q-.5 -4.5 1.5 -6.5Z" fill="${c.shoe}"/><rect x="${x-2}" y="164.5" width="25" height="3" rx="1.5" fill="${c.sole}"/><path d="M${x+5} 161 l3 -2 M${x+9} 161 l3 -2 M${x+13} 161 l3 -2" stroke="${c.lace}" stroke-width="1" stroke-linecap="round"/>`;
-  const shortsD=shade(c.shorts,-30),shortsL=shade(c.shorts,22);
-  const legs=`${leg(31.5)}${leg(54.5)}
-   ${k==='tema'?'<path d="M34 142 q4 3 8 0 M34 147 q4 3 8 0 M35.5 151 h5 M60 140 l4 4 l-4 4" stroke="#2a2a3a" stroke-width="1.5" fill="none"/>':''}
-   ${o.sleeves?sleeve(31.5)+sleeve(54.5):''}${sock(32)}${sock(55)}${shoe(27)}${shoe(52)}
-   <path d="M27 107 L73 107 L75 132 L53.5 133.5 L50 123 L46.5 133.5 L25 132Z" fill="${c.shorts}"/><rect x="27" y="106" width="46" height="5.5" rx="1.5" fill="${shortsD}"/>
-   <path d="M26.5 116 L27.5 131 M73.5 116 L72.5 131" stroke="${c.stripe||shortsL}" stroke-width="2.2"/><path d="M50 111.5 v6.5 M47.5 111.5 l-1.5 5.5 M52.5 111.5 l1.5 5.5" stroke="${shortsL}" stroke-width="1" stroke-linecap="round"/>
-   <path d="M36 126 q4 -3 8 -1 M58 125 q4 -2 8 1" stroke="${shortsD}" stroke-width="1" fill="none"/>`;
+/* ---------- скелет: позы и движения ---------- */
+const P0={x:0,y:0,rot:0,s:1,bx:0,by:0,br:0,hx:0,hy:0,hr:0,lh:[22,104,5],rh:[78,104,-5],lf:[40,152,0,0],rf:[60,152,0,0],rope:0,pr:0};
+const PF=p=>{const o={};for(const k in P0)o[k]=p[k]===undefined?P0[k]:p[k];return o};
+const mixP=(a,b,t)=>{const o={};for(const k in P0)o[k]=Array.isArray(P0[k])?P0[k].map((_,i)=>a[k][i]+(b[k][i]-a[k][i])*t):a[k]+(b[k]-a[k])*t;return o};
+const POSE={
+ stand:{},
+ win:{lh:[2,16,-12],rh:[98,16,12],y:-6,hr:-3},
+ win2:{lh:[6,40,-14],rh:[94,40,14],by:5,hy:0,lf:[37,152,4,0],rf:[63,152,-4,0],hr:3},
+ crouch:{by:30,lf:[32,152,13,0],rf:[68,152,-13,0],lh:[24,156,10],rh:[76,156,-10]},
+ plank:{rot:76,x:-78,y:-32,lh:[104,72,-8],rh:[112,84,-8],lf:[44,152,0,-8],rf:[60,152,0,-8],hr:-8},
+ pushdn:{rot:84,x:-78,y:-22,lh:[92,72,-20],rh:[98,86,-20],lf:[44,152,0,-6],rf:[58,152,0,-6],hr:-4},
+ leap:{y:-34,lh:[4,14,-12],rh:[96,14,12],lf:[34,148,6,18],rf:[66,148,-6,-18]},
+ skipA:{y:-20,lh:[6,98,8],rh:[94,98,-8],lf:[42,150,3,14],rf:[58,150,-3,-14]},
+ skipB:{by:4,lh:[6,100,8],rh:[94,100,-8],lf:[40,152,4,0],rf:[60,152,-4,0]},
+ climbA:{s:.76,y:-14,lh:[44,-16,-38],rh:[53,2,34],lf:[42,146,16,20],rf:[56,150,-16,-20]},
+ climbB:{s:.76,y:-34,lh:[45,6,-34],rh:[54,-16,38],lf:[43,132,24,20],rf:[56,136,-24,-20]},
+ pistol:{by:27,bx:-6,lf:[40,152,16,0],rf:[104,128,-4,-24],lh:[0,92,-8],rh:[96,84,8],hr:-5},
+ pistolUp:{lf:[40,152,0,0],rf:[86,142,-4,-20],lh:[-4,74,-6],rh:[104,74,6],bx:-4},
+ hsA:{rot:180,y:-17,lh:[14,-15,-14],rh:[86,-8,14],lf:[26,150,-10,20],rf:[70,142,16,-30],hr:6},
+ hsB:{rot:180,y:-17,lh:[14,-8,-14],rh:[86,-15,14],lf:[34,142,-16,30],rf:[78,150,10,-20],hr:-6},
+ barLow:{by:26,lf:[34,152,13,0],rf:[66,152,-13,0],lh:[12,148,6],rh:[88,148,-6],pr:1},
+ barMid:{by:0,lh:[10,102,4],rh:[90,102,-4],pr:1,hy:-1},
+ barCatch:{by:28,lf:[28,152,15,0],rf:[72,152,-15,0],lh:[2,14,-10],rh:[98,14,10],pr:1},
+ barTop:{lh:[2,-16,-10],rh:[98,-16,10],lf:[36,152,0,0],rf:[64,152,0,0],pr:1},
+ hang:{s:.68,y:-10,lh:[14,-16,-14],rh:[86,-16,14],lf:[42,154,2,14],rf:[58,154,-2,-14]},
+ kip:{s:.68,y:-22,lh:[12,4,-16],rh:[88,4,16],lf:[36,128,16,10],rf:[64,128,-16,-10],by:-2},
+ dip:{s:.68,y:-58,lh:[10,74,-16],rh:[90,74,16],lf:[40,146,8,10],rf:[60,146,-8,-10]},
+ support:{s:.68,y:-84,lh:[14,106,4],rh:[86,106,-4],lf:[41,154,0,12],rf:[59,154,0,-12]},
+ wobble:{br:-9,hr:-8,lh:[-10,60,-8],rh:[100,96,-8],lf:[40,152,2,0],rf:[70,138,-4,-16]},
+ wobble2:{br:9,hr:8,lh:[0,96,8],rh:[110,60,8],lf:[30,138,4,16],rf:[60,152,-2,0]},
+ sit:{by:42,lf:[14,157,3,-16],rf:[86,157,-3,16],lh:[6,152,8],rh:[94,152,-8],hr:6},
+ kneel:{by:24,lf:[30,152,15,0],rf:[80,156,-10,60],lh:[30,128,8],rh:[80,122,-8],hr:7},
+ hKnee:{by:10,br:-3,lh:[34,136,8],rh:[52,134,-14],lf:[42,148,8,8],hr:-7},
+ hBack:{br:7,hr:9,lh:[14,96,8],rh:[66,100,-26],hx:4},
+ hShoulder:{lh:[68,82,14],rh:[80,106,-3],hr:10,br:3},
+ hWrist:{lh:[62,88,16],rh:[70,92,-18],hr:5},
+ hAnkle:{lf:[52,130,18,-24],lh:[40,126,6],rh:[96,74,10],br:-5,hr:-7},
+ hHead:{lh:[14,20,-14],rh:[86,20,14],br:3,hr:7,by:3},
+};
+/* движения: [время, поза] */
+const RIGMOVE={
+ 'a-burpee':[[0,'stand'],[.1,'crouch'],[.22,'plank'],[.31,'pushdn'],[.4,'plank'],[.48,'crouch'],[.56,'leap'],[.62,'crouch'],[.72,'plank'],[.79,'pushdn'],[.86,'plank'],[.92,'crouch'],[1,'leap']],
+ 'a-jump':[...Array(13)].map((_,i)=>[i/12,i%2?'skipA':'skipB']),
+ 'a-climb':[[0,'climbA'],...[1,2,3,4,5,6].map(i=>[i/6,i%2?'climbB':'climbA',{y:-14-i*13}])],
+ 'a-squat':[[0,'pistolUp'],[.25,'pistol'],[.5,'pistolUp'],[.75,'pistol'],[1,'pistolUp']],
+ 'a-flip':[[0,'stand'],[.1,'crouch'],...[0,1,2,3,4,5,6].map(i=>[.22+i*.13,i%2?'hsB':'hsA',{x:-34+i*11}])],
+ 'a-lift':[[0,'barLow'],[.18,'barLow'],[.32,'barMid'],[.46,'barCatch'],[.62,'barCatch'],[.8,'barTop'],[1,'barTop']],
+ 'a-up':[[0,'hang'],[.18,'kip'],[.32,'hang'],[.5,'kip'],[.64,'dip'],[.8,'support'],[1,'support']],
+ win:[[0,'stand'],[.12,'win2'],[.25,'win'],[.42,'win2'],[.58,'win'],[.75,'win2'],[1,'win']],
+ fail:[[0,'stand'],[.18,'wobble'],[.36,'wobble2'],[.52,'wobble'],[.74,'sit',{by:46}],[.84,'sit',{by:38}],[1,'sit']],
+ kneel:[[0,'stand'],[.3,'wobble2'],[.6,'wobble'],[1,'kneel']],
+};
+const RIGPROP={'a-jump':'rope','a-climb':'climb','a-lift':'bar','a-up':'rings'};
+const COMBO=[['a-burpee','a-climb'],['a-squat','a-flip'],['a-lift','a-up']];
+function poseAt(seq,t){
+  const K=RIGMOVE[seq];let i=0;while(i<K.length-2&&t>K[i+1][0])i++;
+  const A=K[i],B=K[i+1],f=q=>PF({...POSE[q[1]],...(q[2]||{})});let u=clamp((t-A[0])/((B[0]-A[0])||1),0,1);u=u*u*(3-2*u);
+  const p=mixP(f(A),f(B),u);p.rope=t*6*Math.PI*2;return p;
+}
+/* кривая конечности и её кусок */
+const lp=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],f1=v=>v.toFixed(1);
+function limb(a,b,bend){const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,m=lp(a,b,.5),c=[m[0]-dy/L*bend*2,m[1]+dx/L*bend*2];
+  const at=t=>lp(lp(a,c,t),lp(c,b,t),t);
+  const seg=(t0,t1,col,w,x='')=>{const p=at(t0),q=at(t1),k=lp(lp(a,c,t0),lp(c,b,t0),t1);return `<path d="M${f1(p[0])} ${f1(p[1])} Q${f1(k[0])} ${f1(k[1])} ${f1(q[0])} ${f1(q[1])}" stroke="${col}" stroke-width="${w}" fill="none" ${x}/>`};
+  return{at,seg}}
+const rotAt=(p,cx,cy,d)=>{const r=d*Math.PI/180,x=p[0]-cx,y=p[1]-cy;return[cx+x*Math.cos(r)-y*Math.sin(r),cy+x*Math.sin(r)+y*Math.cos(r)]};
+const SHOE=(c,x)=>c.boot?`<path d="M${x-3} 152 h18 q6 1 6 7 v3 h-24Z" fill="${c.shoe}"/><path d="M${x} 155 h10" stroke="${shade(c.shoe,25)}" stroke-width="1.2"/><rect x="${x-4}" y="161" width="26" height="5" rx="2" fill="${c.sole}"/>`
+    :`<path d="M${x-3} 157 Q${x-3} 152 ${x+3} 152 H${x+12} Q${x+19} 153 ${x+20} 159 V162 H${x-3}Z" fill="${c.shoe}"/><path d="M${x+3} 155 l3 -2 M${x+7} 155 l3 -2 M${x+11} 155 l3 -2" stroke="${shade(c.shoe,c.shoe>'#888'?-40:40)}" stroke-width="1" stroke-linecap="round"/><rect x="${x-4}" y="161" width="25" height="5" rx="2.2" fill="${c.sole}"/>`;
+function rigParts(k,P,inj,prop){
+  const c=H[k].c,o=H[k].opt,g=curGear[k],sk=c.skin,skD=shade(sk,-22),R='stroke-linecap="round"',INK='#2a2a3a';
+  const J=p=>{const q=rotAt(p,50,104,P.br);return[q[0]+P.bx,q[1]+P.by]};
+  const leg=L=>{const F=L?P.lf:P.rf,a=J([L?40:60,116]),b=[F[0],F[1]],q=limb(a,b,F[2]),lc=c.legs||sk;
+    let s=q.seg(0,1,lc,14)+(c.legs?'':q.seg(.45,.75,skD,2,'opacity=".35"'));
+    s+=q.seg(0,c.slen>126?.42:.28,c.shorts,17,R);
+    if(o.tatLeg&&L)s+=q.seg(.5,.8,INK,8,'stroke-dasharray="1.4 3.4"');
+    if(c.ksl)s+=q.seg(.42,.72,c.ksl,16);
+    if(c.sock){const t=c.sockH?(c.sockH-116)/36:.86;s+=q.seg(Math.max(.5,t),1,c.sock,15);if(c.sockStripe)s+=q.seg(.58,.6,c.sockStripe,15)+q.seg(.7,.76,c.sockStripe,15)}
+    if(g==='woolsocks')s+=q.seg(.5,1,'#c8261c',15.5)+q.seg(.5,.6,'#f4efe0',16.5)+q.seg(.65,.95,'#f4efe0',9,'stroke-dasharray="1.6 3"');
+    if(L&&inj.knee)s+=q.seg(.38,.74,'#f4f1ea',17.5)+q.seg(.4,.72,'#d9d2c4',17.5,'stroke-dasharray="1 3"')+(inj.knee>1?q.seg(.36,.4,'#2f4f8a',19)+q.seg(.72,.76,'#2f4f8a',19):'');
+    let sh=SHOE(c,L?31:52);if(g==='boots'){s+=q.seg(.5,1,'#2f8a3a',17)+q.seg(.48,.56,'#1f6a2a',18.5);sh=`<path d="M${L?32:53} 150 h16 v5 q10 0 11 5 v5 h-28Z" fill="#2f8a3a"/><rect x="${L?31:52}" y="163" width="29" height="3.5" rx="1.5" fill="#1a4a1e"/>`}
+    if(L&&inj.ankle)s+=q.seg(.78,1,'#f4f1ea',19)+q.seg(.8,1,'#d9d2c4',19,'stroke-dasharray="1 3.4"');
+    const ax=L?40:60;return s+`<g transform="translate(${f1(b[0]-ax)} ${f1(b[1]-152)}) rotate(${f1(F[3])} ${ax} 152)">${sh}</g>`};
+  const arm=L=>{const A=L?P.lh:P.rh,a=J([L?27:73,71]),b=[A[0],A[1]],q=limb(a,b,A[2]);
+    let s=q.seg(0,1,sk,12,R);const sl=g==='tee'?'#f4f1ea':c.top;
+    if(!sl)s+=q.seg(.3,.6,skD,1.4,'opacity=".6"');
+    if(sl){s+=q.seg(0,.34,sl,15.5,R);if(c.camoTop&&g!=='tee')s+=q.seg(0,.36,'#7d8fa2',12,'stroke-dasharray="4 5"')+q.seg(.06,.36,'#2c3440',6,'stroke-dasharray="3 7"')}
+    if(o.tatArm&&!L)s+=q.seg(.18,.68,INK,7,'stroke-dasharray="1.5 3.2"');
+    if(o.tatBand&&L)s+=q.seg(.34,.38,INK,12)+q.seg(.43,.47,INK,12);
+    if(g==='floaties'){const m=q.at(.3);s+=`<ellipse cx="${f1(m[0])}" cy="${f1(m[1])}" rx="11" ry="8" fill="#ff8a2a" stroke="#d86a1a" stroke-width="1.5"/><path d="M${f1(m[0]-10.5)} ${f1(m[1])} h21" stroke="#ffd27a" stroke-width="2"/>`}
+    if(!L&&inj.shoulder)s+=q.seg(0,.4,'#f4f1ea',15,R)+q.seg(.05,.4,'#c9c1b3',15,'stroke-dasharray="1 4"');
+    const gl=g==='gloves';s+=`<circle cx="${f1(b[0])}" cy="${f1(b[1])}" r="${gl?7.6:6.8}" fill="${gl?'#f5d020':sk}"/>`+(gl?'':`<path d="M${f1(b[0]-3)} ${f1(b[1]-1.5)} h6 M${f1(b[0]-3)} ${f1(b[1]+1.5)} h6" stroke="${skD}" stroke-width=".9"/>`);
+    if(gl)s+=q.seg(.78,.9,'#e0b800',14.5);
+    if(o.wraps)s+=q.seg(.72,.88,'#141414',13)+q.seg(.75,.85,'#f4f4f4',7,'stroke-dasharray="1.2 2"');
+    if(c.band)s+=q.seg(.74,.88,c.band,13);
+    if(!L&&inj.wrist)s+=q.seg(inj.wrist>1?.6:.7,.92,'#f4f1ea',14.5)+q.seg(.72,.9,'#c9c1b3',14.5,'stroke-dasharray="1 3"');
+    return s};
+  let back='',front='';const lh=P.lh,rh=P.rh;
+  if(prop==='rope'){const cy=66+130*Math.cos(P.rope),d=`<path d="M${f1(lh[0])} ${f1(lh[1])} C-34 ${f1(cy)} 134 ${f1(cy)} ${f1(rh[0])} ${f1(rh[1])}" stroke="#ff3b2f" stroke-width="2.4" fill="none"/>`;if(Math.sin(P.rope)>0)back=d;else front=d}
+  if(prop==='climb')back='<path d="M50 -420 V420" stroke="#c9a46a" stroke-width="6"/><path d="M50 -420 V420" stroke="#8f6e3c" stroke-width="6" stroke-dasharray="1.5 6"/>';
+  if(prop==='rings')back=[lh,rh].map(h=>`<path d="M${f1(h[0])} ${f1(h[1]-20)} V-420" stroke="#c9a46a" stroke-width="3"/><circle cx="${f1(h[0])}" cy="${f1(h[1]-9)}" r="11" fill="none" stroke="#e8e8e8" stroke-width="4"/>`).join('');
+  if(prop==='bar'){const y=(lh[1]+rh[1])/2;front=`<path d="M-40 ${f1(y)} H140" stroke="#c8c8cc" stroke-width="3.4"/>`+[-26,126].map(x=>`<rect x="${x-5}" y="${f1(y-17)}" width="10" height="34" rx="3" fill="#e03a2f"/><rect x="${x<0?x-11:x+5}" y="${f1(y-12)}" width="6" height="24" rx="2" fill="#2f6fd8"/>`).join('')+[lh,rh].map(h=>`<circle cx="${f1(h[0])}" cy="${f1(h[1])}" r="6.8" fill="${g==='gloves'?'#f5d020':sk}"/><path d="M${f1(h[0]-3)} ${f1(h[1])} h6" stroke="${skD}" stroke-width=".9"/>`).join('')}
+  const n=J([50,62]);
+  return{back,legs:leg(true)+leg(false),arms:arm(true)+arm(false),front,
+    R:`translate(${f1(P.x)} ${f1(P.y)}) translate(50 166) scale(${P.s.toFixed(3)}) translate(-50 -166) rotate(${f1(P.rot)} 50 ${f1(P.rot>90?166-Math.min(1,(P.rot-90)/90)*83:166)})`,
+    B:`translate(${f1(P.bx)} ${f1(P.by)}) rotate(${f1(P.br)} 50 104)`,
+    H:`translate(${f1(n[0]-50+P.hx)} ${f1(n[1]-62+P.hy)}) rotate(${f1(P.hr+P.br)} 50 62)`};
+}
+let rigT=0;
+/* проиграть движение на сцене; возвращает длительность */
+function playRig(k,seqs,mood,ms){
+  const my=++rigT,svg=()=>$('#actor svg');let cur=-1;const t0=performance.now(),inj=S.inj[k];
+  const step=now=>{if(my!==rigT)return;const T=clamp((now-t0)/ms,0,1),i=Math.min(seqs.length-1,Math.floor(T*seqs.length)),t=clamp(T*seqs.length-i,0,1),P=poseAt(seqs[i],t);
+    if(i!==cur){cur=i;$('#actor').innerHTML=`<div>${hero(k,mood,inj,'',P,RIGPROP[seqs[i]])}</div>`}
+    else{const s=svg();if(!s)return;const r=rigParts(k,P,inj,RIGPROP[seqs[i]]),q=n=>s.querySelector('[data-g="'+n+'"]');
+      q('R').setAttribute('transform',r.R);q('B').setAttribute('transform',r.B);q('H').setAttribute('transform',r.H);
+      q('back').innerHTML=r.back;q('legs').innerHTML=r.legs;q('arms').innerHTML=r.arms;q('front').innerHTML=r.front}
+    if(T<1)requestAnimationFrame(step)};
+  step(t0);return ms;
+}
+function hero(k,mood='',inj={},extra='',pose=null,prop=''){
+  const h=H[k],c=h.c,o=h.opt,sk=c.skin,skD=shade(sk,-22),hair=c.hair,hD=shade(hair,-25),hL=shade(hair,28);
+  const hurtAny=Object.keys(inj).length>0,FACE=['joy','pain','effort','roar'].includes(mood)?mood:'',sad=!FACE&&(mood==='sad'||hurtAny),dz=mood==='dizzy';
+  /* ноги, носки, обувь */
+  const lx=[33,53];
+  const legC=c.legs||sk;
+  let legs=lx.map(x=>`<path d="M${x} 120 h14 v32 h-14Z" fill="${legC}"/>${c.legs?'':`<path d="M${x+10.5} 130 q2 8 0 16" stroke="${skD}" stroke-width="1.5" fill="none" opacity=".6"/>`}`).join('');
+  if(o.tatLeg)legs+='<path d="M36 138 q4 3 8 0 M36 143 q4 3 8 0 M37.5 147 h5 M39 134 l3 3 l-3 3" stroke="#2a2a3a" stroke-width="1.4" fill="none"/>';
+  if(c.ksl)legs+=lx.map(x=>`<rect x="${x-1}" y="131" width="16" height="13" rx="4" fill="${c.ksl}"/><path d="M${x} 134 h14 M${x} 141 h14" stroke="#3a3a3e" stroke-width="1"/>`).join('');
+  if(c.sock){const top=c.sockH||147;legs+=lx.map(x=>`<rect x="${x-.5}" y="${top}" width="15" height="${158-top}" rx="2" fill="${c.sock}"/>${c.sockStripe?[top+3,top+7].map(y=>`<rect x="${x-.5}" y="${y}" width="15" height="2.2" fill="${c.sockStripe}"/>`).join(''):''}`).join('')}
+  const shoe=x=>c.boot?`<path d="M${x-3} 152 h18 q6 1 6 7 v3 h-24Z" fill="${c.shoe}"/><path d="M${x} 155 h10" stroke="${shade(c.shoe,25)}" stroke-width="1.2"/><rect x="${x-4}" y="161" width="26" height="5" rx="2" fill="${c.sole}"/>`
+    :`<path d="M${x-3} 157 Q${x-3} 152 ${x+3} 152 H${x+12} Q${x+19} 153 ${x+20} 159 V162 H${x-3}Z" fill="${c.shoe}"/><path d="M${x+3} 155 l3 -2 M${x+7} 155 l3 -2 M${x+11} 155 l3 -2" stroke="${shade(c.shoe,c.shoe>'#888'?-40:40)}" stroke-width="1" stroke-linecap="round"/><rect x="${x-4}" y="161" width="25" height="5" rx="2.2" fill="${c.sole}"/>`;
+  legs+=shoe(31)+shoe(52);
+  /* шорты */
+  const sl=c.slen||126,sD=shade(c.shorts,-28);
+  let shorts=`<path d="M27.5 100 L72.5 100 L74 ${sl} Q63 ${sl+2} 52.5 ${sl} L50 ${sl-12} L47.5 ${sl} Q37 ${sl+2} 26 ${sl}Z" fill="${c.shorts}"/>`;
+  if(c.camoShorts)shorts+=camo(30,104,48,sl-2,7)+camo(52,104,71,sl-2,11);
+  shorts+=`<rect x="27.5" y="99" width="45" height="5.5" rx="1.5" fill="${sD}"/><path d="M63 104 Q66 ${sl-6} 64 ${sl}" stroke="#000" stroke-width="5" opacity=".1" fill="none"/>`;
+  if(c.draw)shorts+='<path d="M47 104 q-1 7 -3 10 M53 104 q1 7 3 10" stroke="#f4f4f4" stroke-width="1.3" fill="none" stroke-linecap="round"/>';
   /* корпус */
-  const torso=top?`<path d="M22 60 Q26 52 40 50 Q50 56 60 50 Q74 52 78 60 L75.5 111 Q50 115 24.5 111Z" fill="${top}"/>
-     <path d="M62 54 Q74 54 78 60 L75.5 111 Q68 113 62 112 Q68 84 62 54Z" fill="${topD}" opacity=".55"/>
-     <path d="M40 50 Q50 58.5 60 50" stroke="${topD}" stroke-width="3.2" fill="none"/><path d="M34 98 q6 4 12 0 M54 101 q6 3 11 -1 M40 66 q4 6 2 14" stroke="${topD}" stroke-width="1.2" fill="none" opacity=".8"/>
-     ${k==='grisha'?'<path d="M43 70 l4 16 M50 70 l4 16" stroke="#5fa0ff" stroke-width="3"/><path d="M42 92 h16" stroke="#5fa0ff" stroke-width="1.2" opacity=".7"/>':''}
-     ${k==='leha'?`<circle cx="61" cy="67" r="3.6" fill="none" stroke="${shade(top,35)}" stroke-width="1.3"/><path d="M59 67 h4" stroke="${shade(top,35)}" stroke-width="1"/>`:''}`
-    :`<path d="M23 60 Q26 52 38 50 H62 Q74 52 77 60 L73 110 Q50 114 27 110Z" fill="${sk}"/>
-     <path d="M62 52 Q74 52 77 60 L73 110 Q66 112 60 112 Q67 84 62 52Z" fill="${skD}" opacity=".42"/>
-     <path d="M29 66 Q40 76 49 68 M51 68 Q60 76 71 66" stroke="${skD}" stroke-width="2" fill="none"/>
-     <circle cx="39" cy="70" r="1" fill="${skD}"/><circle cx="61" cy="70" r="1" fill="${skD}"/>
-     <path d="M50 76 V106" stroke="${skD}" stroke-width="1.4" opacity=".7"/>${[80,89,98].map(y=>`<path d="M42.5 ${y} q3.5 -1.2 6.5 0 v6.5 q-3 1 -6.5 0Z M51 ${y} q3 -1.2 6.5 0 v6.5 q-3.5 1 -6.5 0Z" fill="${skD}" opacity=".22"/><path d="M43 ${y+7.5} h5.5 M51.5 ${y+7.5} h5.5" stroke="${skD}" stroke-width="1" opacity=".6"/>`).join('')}
-     <path d="M34 84 Q38 97 40.5 108 M66 84 Q62 97 59.5 108" stroke="${skD}" stroke-width="1.3" fill="none" opacity=".75"/><circle cx="50" cy="106" r="1" fill="${skD}"/>
-     <ellipse cx="35" cy="61" rx="7" ry="2.8" fill="#fff" opacity=".28"/>
-     ${o.tattoo?'<path d="M29 64 q8 -6 14 -1 M31 67 q5 -3 9 0" stroke="#2a2a3a" stroke-width="1.6" fill="none"/>':''}`;
+  let torso;
+  if(c.top){let inner='';
+    if(c.camoTop)inner+=camo(30,70,70,104,3)+(pose?'':camo(18,70,26,82,5)+camo(75,70,82,82,9));
+    if(c.logo==='bear')inner+='<path d="M36 74 l9 20 M40 72 l9 20 M44 71 l8 19" stroke="#ff7a2a" stroke-width="2.2" stroke-linecap="round"/><circle cx="44.5" cy="76" r="2.8" fill="#f4f1ea"/><circle cx="55.5" cy="76" r="2.8" fill="#f4f1ea"/><circle cx="50" cy="82" r="7.2" fill="#f4f1ea"/><ellipse cx="50" cy="85" rx="3.4" ry="2.5" fill="#d8cfc0"/><circle cx="50" cy="84" r="1.2" fill="#16213a"/><circle cx="47" cy="80.5" r="1" fill="#16213a"/><circle cx="53" cy="80.5" r="1" fill="#16213a"/>';
+    if(c.logo==='chev')inner+='<path d="M55 80 L58.5 75.5 L62 80" stroke="#f4f1ea" stroke-width="1.8" fill="none" stroke-linejoin="round"/>';
+    if(c.logo==='stripes')inner+='<path d="M45 72 l3.5 15 M51.5 72 l3.5 15" stroke="#4f9aff" stroke-width="3.2"/>';
+    torso=TEE(c.top,inner);
+  }else{
+    torso=`<path d="${TORSO}" fill="${sk}"/><path d="M64 68 Q74 70 74.5 76 L72 105 Q66 107 61 106 Q66 86 64 68Z" fill="${skD}" opacity=".45"/>
+     <path d="M30 74 Q40 83 49 77 M51 77 Q60 83 70 74" stroke="${skD}" stroke-width="2" fill="none"/>
+     <path d="M50 80 V103" stroke="${skD}" stroke-width="1.3" opacity=".7"/>${[85,92].map(y=>`<path d="M43 ${y+5.5} h5.5 M51.5 ${y+5.5} h5.5" stroke="${skD}" stroke-width="1" opacity=".65"/>`).join('')}
+     <path d="M36 86 Q39 96 41 104 M64 86 Q61 96 59 104" stroke="${skD}" stroke-width="1.2" fill="none" opacity=".7"/>
+     <ellipse cx="36" cy="70" rx="7" ry="2.6" fill="#fff" opacity=".25"/>
+     ${o.tatArm?'<path d="M62 70 q6 -3 10 2 M64 74 q4 -2 7 1" stroke="#2a2a3a" stroke-width="1.5" fill="none"/>':''}`;
+  }
   /* руки */
-  const arm=(L)=>{const m=x=>L?x:100-x,armC=top||sk;
-    return `<circle cx="${m(24)}" cy="62" r="8.5" fill="${armC}"/>
-     <path d="M${m(24)} 60 Q${m(14)} 70 ${m(14)} 84" stroke="${sk}" stroke-width="12.5" stroke-linecap="round" fill="none"/>
-     ${top?`<path d="M${m(24)} 59 Q${m(17)} 65 ${m(15.5)} 75" stroke="${top}" stroke-width="14" stroke-linecap="round" fill="none"/><path d="M${m(9.5)} 74 L${m(21.5)} 77" stroke="${topD}" stroke-width="2"/>`:`<path d="M${m(17)} 70 q${L?-4:4} 6 ${L?-1:1} 12" stroke="${skD}" stroke-width="1.5" fill="none" opacity=".65"/><ellipse cx="${m(21)}" cy="61" rx="3" ry="1.6" fill="#fff" opacity=".18"/>`}
-     <path d="M${m(14)} 84 Q${m(12)} 96 ${m(14)} 104" stroke="${sk}" stroke-width="10.5" stroke-linecap="round" fill="none"/><path d="M${m(16.5)} 88 q${L?1:-1} 6 0 12" stroke="${skD}" stroke-width="1.2" fill="none" opacity=".6"/>
-     <circle cx="${m(14)}" cy="108" r="5.6" fill="${sk}"/><path d="M${m(11)} 106 h6 M${m(11)} 108.5 h6" stroke="${skD}" stroke-width=".9"/>
-     ${o.wraps?`<rect x="${m(14)-5.5}" y="97" width="11" height="6.5" rx="1" fill="#141414"/><path d="M${m(14)-5} 100 h10" stroke="#444" stroke-width=".8"/>`:''}
-     ${k==='sanya'&&!L?`<rect x="${m(14)-5.5}" y="98" width="11" height="5" rx="2" fill="#3a6fd8"/>`:''}
-     ${o.tattoo?`<path d="M${m(15)} 66 q${L?4:-4} 4 ${L?2:-2} 10 M${m(18)} 70 l${L?3:-3} 2 M${m(12.5)} 87 q${L?3:-3} 6 0 12 M${m(15.5)} 91 l${L?2:-2} 3 M${m(11.5)} 95 h${L?4:-4}" stroke="#2a2a3a" stroke-width="1.6" fill="none"/>`:''}`};
+  const arm=L=>{const m=x=>L?x:100-x,sleeve=c.top;
+    let s=`<path d="M${m(26)} 70 Q${m(18)} 84 ${m(21)} 100" stroke="${sk}" stroke-width="12" stroke-linecap="round" fill="none"/>`;
+    if(!sleeve)s+=`<path d="M${m(21)} 76 q${L?-2:2} 6 ${L?0:0} 11" stroke="${skD}" stroke-width="1.3" fill="none" opacity=".6"/><ellipse cx="${m(23)}" cy="73" rx="3" ry="1.6" fill="#fff" opacity=".2"/>`;
+    if(sleeve)s+=`<path d="M${m(30)} 66 Q${m(18)} 68 ${m(17)} 82 L${m(26)} 86 L${m(27)} 74Z" fill="${c.top}"/>`+(c.camoTop?camo(L?18:75,70,L?26:82,82,L?5:9):'');
+    s+=`<circle cx="${m(22)}" cy="104" r="6.6" fill="${sk}"/><path d="M${m(19)} 102 h6 M${m(19)} 105 h6" stroke="${skD}" stroke-width=".9"/>`;
+    if(o.wraps)s+=`<rect x="${m(22)-6.5}" y="93" width="13" height="7" rx="1.5" fill="#141414"/><path d="M${m(22)-4} 96.5 h2 M${m(22)-1} 96.5 h2 M${m(22)+2} 96.5 h2" stroke="#f4f4f4" stroke-width="1.2"/>`;
+    if(c.band)s+=`<rect x="${m(22)-6.5}" y="94" width="13" height="6" rx="2" fill="${c.band}"/>`;
+    if(o.tatArm&&!L)s+='<path d="M80 74 q-4 4 -2 10 M82 78 l-3 2 M79 88 q-3 5 0 9 M81 91 l-2 2" stroke="#2a2a3a" stroke-width="1.5" fill="none"/>';
+    if(o.tatBand&&L)s+='<path d="M15.5 80 q6 3 12 0 M15.5 83 q6 3 12 0" stroke="#2a2a3a" stroke-width="1.6" fill="none"/>';
+    return s};
   /* голова */
-  const hair={
-   leha:`<path d="M33 26 Q32 9 50 9.5 Q67 10 67 25 Q62 15.5 52 16.5 Q42 15 36 22Z" fill="${c.hair}"/><path d="M38 14 q8 -4 18 0 M44 11 q6 -2 12 1" stroke="${shade(c.hair,28)}" stroke-width="1.4" fill="none"/>`,
-   sanya:`<path d="M33 25 Q31 8 46 5.5 Q61 3.5 66.5 14 Q68 20 67 25 Q61 14 52 15 Q42 14 33 25Z" fill="${c.hair}"/><path d="M43 8 q7 -5 15 2 M40 12 q5 -3 10 -2" stroke="${shade(c.hair,28)}" stroke-width="1.4" fill="none"/>`,
-   dima:`<path d="M33 24 Q33 9 50 9 Q67 9 67 24 Q60 15 50 15 Q40 15 33 24Z" fill="${c.hair}"/><path d="M33 23 v7 M67 23 v7" stroke="${c.hair}" stroke-width="2.5" opacity=".45"/>`,
-   grisha:`<path d="M33 25 Q33 8.5 50 8.5 Q67 8.5 67 25 L64.5 17.5 Q50 12.5 35.5 17.5Z" fill="${c.hair}"/><path d="M40 12 q10 -3 20 0" stroke="${shade(c.hair,30)}" stroke-width="1.2" fill="none"/>`,
-   glam:`<path d="M33 25 Q31 6 50 4 Q70 3 68 22 Q63 12 52 13 Q42 12 33 25Z" fill="${c.hair}"/><path d="M44 6 q10 -6 22 4" stroke="${shade(c.hair,30)}" stroke-width="1.6" fill="none"/>`,
-   tema:`<path d="M32 26 Q32 6.5 50 6.5 Q68 6.5 68 26Z" fill="${o.beanie}"/><rect x="30.5" y="21" width="39" height="8" rx="3.5" fill="${shade(o.beanie||'#333',-22)}"/>${[37,43,49,55,61].map(x=>`<path d="M${x} 10 v10" stroke="${shade(o.beanie||'#333',18)}" stroke-width="1"/>`).join('')}`};
-  const brow={leha:'M38 20.5 q5 -3 9 0 M53 20.5 q5 -3 9 0',tema:'M37 21 h10 M53 21 h10',sanya:'M38 21 q5 -2 9 0 M53 21 q5 -2 9 0',dima:'M37 19.5 l10 2.5 M63 19.5 l-10 2.5',grisha:'M38 20 l9 2.5 M62 20 l-9 2.5',glam:'M38 20.5 q5 -2.5 9 0 M53 20.5 q5 -2.5 9 0'}[k];
-  const eye=x=>`<ellipse cx="${x}" cy="28" rx="3.3" ry="${sad?2.1:2.7}" fill="#fff"/><circle cx="${x+.4}" cy="28.2" r="1.9" fill="#2a1d14"/><circle cx="${x+1}" cy="27.4" r=".65" fill="#fff"/>`;
-  const head=`<path d="M43 43 h14 v11 q-7 4.5 -14 0Z" fill="${sk}"/><path d="M43 50 q7 4.5 14 0" stroke="${skD}" stroke-width="1.5" fill="none"/>
-   <ellipse cx="33.2" cy="31" rx="3.6" ry="5.2" fill="${sk}"/><ellipse cx="66.8" cy="31" rx="3.6" ry="5.2" fill="${skD}"/><path d="M32.5 29 q1.5 2 0 4" stroke="${skD}" stroke-width="1" fill="none"/>
-   <ellipse cx="50" cy="30" rx="17" ry="19" fill="${sk}"/><path d="M58 13 Q68 20 67 32 Q66 44 56 49 Q64 32 58 13Z" fill="${skD}" opacity=".32"/>
-   ${o.beard?`<path d="M33 30 Q33 56.5 50 56.5 Q67 56.5 67 30 Q62 40.5 56 41.5 Q50 38.5 44 41.5 Q38 40.5 33 30Z" fill="${c.hair}"/><path d="M38 44 q2 5 4 7 M46 47 q1 4 2 6 M56 46 q-1 4 -2 7 M62 43 q-2 5 -4 7" stroke="#3a3a3a" stroke-width="1" fill="none"/><path d="M41.5 38.5 Q50 33.5 58.5 38.5 Q50 37 41.5 38.5Z" fill="${c.hair}"/>`:''}
-   ${o.stubble?`<path d="M35.5 34 Q37 50.5 50 51.5 Q63 50.5 64.5 34 Q58 43.5 50 43.5 Q42 43.5 35.5 34Z" fill="#2a1c14" opacity=".6"/><path d="M43 38.5 Q50 35.5 57 38.5" stroke="#2a1c14" stroke-width="2.4" fill="none" opacity=".75"/>`:''}
-   ${hair[k]}
-   ${dz?'<path d="M39.5 25.5 l6 5 M45.5 25.5 l-6 5 M54.5 25.5 l6 5 M60.5 25.5 l-6 5" stroke="#222" stroke-width="2"/>':eye(43)+eye(57)}
-   <path d="${brow}" stroke="${k==='tema'||o.beanie?'#1a1a1a':shade(c.hair,-10)}" stroke-width="${k==='tema'?2.8:2.2}" stroke-linecap="round" fill="none"/>
-   ${k==='leha'?`<path d="M40 31.8 q3 1.6 6 0 M54 31.8 q3 1.6 6 0" stroke="${skD}" stroke-width="1" fill="none"/>`:''}
-   <path d="M50 29.5 q-2.4 6 -.6 8 q2 .8 3.6 -.6" stroke="${skD}" stroke-width="1.5" fill="none"/>
-   ${sad?`<path d="M44.5 42 Q50 38 55.5 42" stroke="${o.beard?'#e8e0d8':'#7a3a2a'}" stroke-width="2.2" fill="none"/>`:o.beard?'<path d="M45 40.5 Q50 43.5 55 40.5" stroke="#e8e0d8" stroke-width="2" fill="none"/>':`<path d="M44 38 Q50 ${o.smile?44:41} 56 38" stroke="#7a3a2a" stroke-width="2.2" fill="none"/>${o.smile?'<path d="M45.5 39 Q50 42.5 54.5 39" fill="#fff" opacity=".8"/>':''}`}
-   ${hurtAny?'<path d="M69.5 19 q3.2 5 0 8.5 q-3.2 -3.5 0 -8.5Z" fill="#8fd3ff"/><ellipse cx="38" cy="35" rx="3" ry="1.6" fill="#ff7a7a" opacity=".35"/>':''}
-   ${dz?'<g><circle cx="38" cy="3" r="3" fill="#f5e04a"/><circle cx="62" cy="1" r="3" fill="#f5e04a"/><circle cx="50" cy="-3" r="2.5" fill="#f5e04a"/></g>':''}`;
+  const HEAD='M50 3 C72 3 83 12 83 32 C83 52 72 63 50 63 C28 63 17 52 17 32 C17 12 28 3 50 3Z';
+  const HAIR={
+   fade:`<path d="M18.5 30 Q15 4 50 3 Q85 4 81.5 30 Q76 17 64 16 Q50 18 36 16 Q24 17 18.5 30Z" fill="${hair}"/><path d="M17.5 24 Q17 34 19 40 L22 40 Q20 32 21 24Z M82.5 24 Q83 34 81 40 L78 40 Q80 32 79 24Z" fill="${hair}" opacity=".45"/><path d="M30 9 q12 -5 26 -1 M38 6 q10 -2 18 1" stroke="${hL}" stroke-width="1.6" fill="none"/>`,
+   bandana:`<path d="M15.5 33 Q13 1 50 0 Q87 1 84.5 33 Q76 26 50 26 Q24 26 15.5 33Z" fill="#5d6b7c"/>${camo(22,4,78,24,13)}<path d="M15.5 33 Q24 26 50 26 Q76 26 84.5 33" stroke="#3e4a58" stroke-width="2.4" fill="none"/><path d="M82 22 q10 2 12 12 q-6 -2 -9 -8Z M83 26 q6 8 3 16 q-4 -6 -6 -12Z" fill="#5d6b7c" stroke="#3e4a58" stroke-width="1"/>`,
+   wavy:`<path d="M16 34 Q8 10 28 3 Q42 -5 58 0 Q78 -3 87 14 Q92 26 84 34 Q81 22 73 21 Q69 12 60 17 Q53 10 46 18 Q38 12 31 20 Q22 19 16 34Z" fill="${hair}"/><path d="M26 10 q8 -6 16 0 M46 5 q8 -5 16 1 M66 6 q8 0 12 8 M30 17 q5 -4 10 -1" stroke="${hL}" stroke-width="1.8" fill="none"/>`,
+   buzz:`<path d="M18 31 Q16 4 50 3 Q84 4 82 31 Q76 18 50 17 Q24 18 18 31Z" fill="${hair}" opacity=".9"/>${[24,32,40,48,56,64,72].map((x,i)=>`<circle cx="${x+(i%2)*2}" cy="${9+(i%3)*3}" r=".9" fill="${hL}"/>`).join('')}`,
+   sideswept:`<path d="M17.5 24 Q16.5 31 18.5 37 Q20 30 21.5 23Z M82.5 24 Q83.5 31 81.5 37 Q80 30 78.5 23Z" fill="${c.grey||hair}" opacity=".9"/><path d="M18 30 Q15 4 48 2 Q82 2 82 26 Q74 14 58 16 Q46 11 32 17 Q23 20 18 30Z" fill="${hair}"/><path d="M20 24 Q24 16 34 13 M76 20 Q72 14 64 12 M30 9 q14 -6 30 -2 M44 5.5 q12 -2 22 3" stroke="${c.grey||hL}" stroke-width="2" fill="none" opacity=".85"/>`,
+   quiff:`<path d="M17.5 30 Q14 6 38 1 Q56 -5 74 4 Q86 12 82.5 30 Q78 18 70 17 Q62 22 52 15 Q42 21 31 17 Q23 19 17.5 30Z" fill="${hair}"/><path d="M36 4 q12 -6 26 0 M46 9 q10 -6 20 0 M28 12 q6 -5 14 -3" stroke="${hL}" stroke-width="1.8" fill="none"/>`,
+   spiky:`<path d="M17 31 Q14 9 30 4 L32 -3 L39 3 L44 -5 L50 2 L57 -5 L61 2 L68 -3 L70 5 Q86 10 83 31 Q78 20 67 18 Q56 22 46 17 Q34 22 25 19 Q20 23 17 31Z" fill="${hair}"/><path d="M36 6 l4 6 M48 4 l2 7 M60 4 l-1 7 M28 12 l6 3" stroke="${hD}" stroke-width="1.4" fill="none"/>`,
+   glam:`<path d="M17 30 Q12 2 42 -3 Q74 -6 84 12 Q88 22 83 30 Q78 16 66 15 Q54 18 42 13 Q28 18 17 30Z" fill="${hair}"/><path d="M40 -1 q16 -5 32 6" stroke="${hL}" stroke-width="2" fill="none"/>`,
+  };
+  const BEARD={
+   short:`<path d="M18 36 Q18 64 50 64 Q82 64 82 36 Q79 49 70 53 Q60 50 50 53 Q40 50 30 53 Q21 49 18 36Z" fill="${hair}"/><path d="M41 50 Q50 46.5 59 50 Q50 51.5 41 50Z" fill="${hair}"/>`,
+   full:`<path d="M17 34 Q15 76 50 78 Q85 76 83 34 Q79 50 68 53 Q58 50 50 53 Q42 50 32 53 Q21 50 17 34Z" fill="${hair}"/><path d="M40 50 Q50 45.5 60 50 Q50 52 40 50Z" fill="${hair}"/><path d="M36 60 q2 6 4 10 M46 63 q1 5 2 9 M56 63 q-1 5 -2 9 M64 60 q-2 6 -4 10" stroke="${hL}" stroke-width="1.1" fill="none" opacity=".7"/>`,
+   stubble:`<path d="M19 38 Q20 63 50 63 Q80 63 81 38 Q76 52 66 55 Q50 58 34 55 Q24 52 19 38Z" fill="${hair}" opacity=".42"/><path d="M42 50 Q50 47.5 58 50" stroke="${hair}" stroke-width="2.4" fill="none" opacity=".55"/>`,
+  };
+  const mouth=FACE==='joy'?`<path d="M39 48.5 Q50 51 61 48.5 Q60 61 50 61 Q40 61 39 48.5Z" fill="#5a1410" stroke="#5a2418" stroke-width="1.6" stroke-linejoin="round"/><path d="M41 49.5 Q50 52 59 49.5 L58.4 52.6 Q50 54.6 41.6 52.6Z" fill="#fff"/><path d="M44 58.5 Q50 54.5 56 58.5 Q50 62 44 58.5Z" fill="#e8605a"/>`
+    :FACE==='roar'?`<path d="M38 49 Q50 45 62 49 Q64 62 50 62.5 Q36 62 38 49Z" fill="#5a1410" stroke="#5a2418" stroke-width="1.6" stroke-linejoin="round"/><path d="M39.5 49.6 Q50 46.6 60.5 49.6 L60.4 53 Q50 50.6 39.6 53Z M41 58.6 Q50 56.4 59 58.6 Q56 61.6 50 61.7 Q44 61.6 41 58.6Z" fill="#fff"/>`
+    :FACE==='effort'?`<rect x="40" y="49.5" width="20" height="8.6" rx="3.4" fill="#fff" stroke="#5a2418" stroke-width="1.7"/><path d="M40.5 53.8 h19 M45 50 v7.8 M50 50 v7.8 M55 50 v7.8" stroke="#5a2418" stroke-width=".9"/>`
+    :FACE==='pain'?`<path d="M41 57 Q42 48.5 50 48.5 Q58 48.5 59 57 Q59 62 50 62 Q41 62 41 57Z" fill="#5a1410" stroke="#5a2418" stroke-width="1.6"/><path d="M45 60 Q50 55.5 55 60 Q50 62.4 45 60Z" fill="#e8605a"/>`
+    :sad?`<path d="M44 56 Q50 51 56 56" stroke="#5a2418" stroke-width="2.4" fill="none" stroke-linecap="round"/>`
+    :o.mouth==='grin'?`<path d="M41 50.5 Q50 60 59 50.5 Q50 53 41 50.5Z" fill="#fff" stroke="#5a2418" stroke-width="1.6" stroke-linejoin="round"/>`
+    :o.mouth==='smile'?`<path d="M44 52 Q50 56.5 56 52" stroke="#5a2418" stroke-width="2.2" fill="none" stroke-linecap="round"/>`
+    :o.mouth==='serious'?`<path d="M45 54 Q50 53 55 54" stroke="#5a2418" stroke-width="2.2" fill="none" stroke-linecap="round"/>`
+    :`<path d="M45 53.5 Q50 55 55 53.5" stroke="#5a2418" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+  const browC=o.hair==='bandana'?hair:shade(hair,-15);
+  const brows=FACE==='roar'||FACE==='effort'?`<path d="M28 25 L44 32 M72 25 L56 32" stroke="${browC}" stroke-width="3.6" stroke-linecap="round"/>`
+    :FACE==='joy'?`<path d="M29 26 Q36 21.5 43 26 M71 26 Q64 21.5 57 26" stroke="${browC}" stroke-width="3" fill="none" stroke-linecap="round"/>`
+    :FACE==='pain'?`<path d="M28 31 L43 25 M72 31 L57 25" stroke="${browC}" stroke-width="3.2" stroke-linecap="round"/>`
+    :sad?`<path d="M30 30 L42 27 M70 30 L58 27" stroke="${browC}" stroke-width="3" stroke-linecap="round"/>`
+    :o.mouth==='serious'||o.hair==='bandana'?`<path d="M30 29 L43 31 M70 29 L57 31" stroke="${browC}" stroke-width="3.2" stroke-linecap="round"/>`
+    :`<path d="M30 30 Q36 27 43 29.5 M70 30 Q64 27 57 29.5" stroke="${browC}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  const eye=x=>`<ellipse cx="${x}" cy="40" rx="5" ry="${sad?5.2:6}" fill="#141016"/><circle cx="${x+1.8}" cy="37.6" r="1.5" fill="#fff"/>`;
+  const eyes=FACE==='joy'?'<path d="M31 41 Q37 33 43 41 M57 41 Q63 33 69 41" stroke="#141016" stroke-width="3.4" fill="none" stroke-linecap="round"/>'
+    :FACE==='pain'?'<path d="M31 35 L42 40 L31 45 M69 35 L58 40 L69 45" stroke="#141016" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 46 q-4 6 0 9 q4 -3 0 -9Z M73 46 q-4 6 0 9 q4 -3 0 -9Z" fill="#8fd3ff"/>'
+    :dz?'<path d="M32 35 l10 10 M42 35 l-10 10 M58 35 l10 10 M68 35 l-10 10" stroke="#141016" stroke-width="3" stroke-linecap="round"/>':eye(37)+eye(63);
+  const head=`<rect x="43" y="58" width="14" height="10" fill="${sk}"/><path d="M43 62 q7 4 14 0" stroke="${skD}" stroke-width="1.4" fill="none"/>
+   <ellipse cx="16.5" cy="38" rx="4.2" ry="6.6" fill="${sk}"/><ellipse cx="83.5" cy="38" rx="4.2" ry="6.6" fill="${skD}"/><path d="M15.5 35 q2 3 0 6" stroke="${skD}" stroke-width="1.1" fill="none"/>
+   <path d="${HEAD}" fill="${sk}"/><path d="M66 8 Q83 14 83 32 Q83 52 70 61 Q80 36 66 8Z" fill="${skD}" opacity=".4"/><ellipse cx="34" cy="15" rx="10" ry="4.5" fill="#fff" opacity=".22"/>
+   ${o.beard?BEARD[o.beard]:''}${HAIR[o.hair]||''}
+   ${brows}${eyes}
+   <path d="M48 45.5 q2 2.6 4 0" stroke="${skD}" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+   ${mouth}
+   ${sad?`<ellipse cx="30" cy="48" rx="4" ry="2" fill="#ff7a7a" opacity=".35"/><ellipse cx="70" cy="48" rx="4" ry="2" fill="#ff7a7a" opacity=".35"/>`:''}
+   ${hurtAny||FACE==='effort'||FACE==='roar'?'<path d="M86 18 q3.6 5.6 0 9.6 q-3.6 -4 0 -9.6Z" fill="#8fd3ff"/>':''}
+   ${dz?'<g><circle cx="34" cy="-2" r="3.2" fill="#f5e04a"/><circle cx="66" cy="-4" r="3.2" fill="#f5e04a"/><circle cx="50" cy="-8" r="2.6" fill="#f5e04a"/></g>':''}`;
+  if(pose){const r=rigParts(k,PF(pose),inj,prop),g=curGear[k],hd=['headband','ushanka','goggles','hardhat'].includes(g),bd=['robebelt','medal','lucky','tee'].includes(g),ns=t=>t.replace(/<path d="M30 66 Q18 68[^>]*>/g,'');
+    return `<svg viewBox="-6 -8 106 176" aria-label="${h.n}"><ellipse cx="50" cy="167" rx="${pose.rot>40&&pose.rot<100?70:32}" ry="4.5" fill="#000" opacity=".28"/><g data-g="R" transform="${r.R}"><g data-g="back">${r.back}</g><g data-g="legs">${r.legs}</g><g data-g="B" transform="${r.B}">${shorts}${ns(torso)}${inj.back?injGear({back:inj.back}):''}${bd?ns(gearSVG(g)):''}</g><g data-g="arms">${r.arms}</g><g data-g="H" transform="${r.H}">${head}${inj.head?injGear({head:inj.head}):''}${hd?gearSVG(g):''}${extra}</g><g data-g="front">${r.front}</g></g></svg>`}
   const tilt=inj.back?`transform="rotate(${4+inj.back*2} 50 166)"`:'';
-  return `<svg viewBox="-6 -8 106 176" aria-label="${h.n}"><ellipse cx="50" cy="167" rx="30" ry="4.5" fill="#000" opacity=".28"/><g ${tilt}>${legs}${torso}${arm(true)}${arm(false)}${head}${injGear(inj)}${gearSVG(curGear[k])}${extra}</g></svg>`;
+  return `<svg viewBox="-6 -8 106 176" aria-label="${h.n}"><ellipse cx="50" cy="167" rx="30" ry="4.5" fill="#000" opacity=".28"/><g ${tilt}>${legs}${shorts}${torso}${arm(true)}${arm(false)}${head}${injGear(inj)}${gearSVG(curGear[k])}${extra}</g></svg>`;
 }
 
 const KB=(x,y,s,n)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-14 -22 a14 12 0 0 1 28 0" fill="none" stroke="#2a2a2e" stroke-width="7"/><circle cx="0" cy="0" r="20" fill="#2a2a2e"/><ellipse cx="-6" cy="-7" rx="6" ry="4" fill="#4a4a52"/><rect x="-14" y="17" width="28" height="5" rx="2" fill="#1a1a1e"/><text x="0" y="6" text-anchor="middle" font-family="Russo One" font-size="11" fill="#e8e0d0">${n}</text></g>`;
@@ -498,7 +670,7 @@ const TXT={
   no:['Лёха начал {m}, но на полпути у него отказало левое… всё. Сел, держится за поясницу, философствует о бренности.','Не вышло: у Лёхи заклинило плечо. Старая травма. С прошлого четверга.'],
   hurt:['Лёха пошёл на {m}, и тело наконец выставило счёт.','Лёха вышел на {m}, и сработала его фирменная функция «отказ».'],
   ko:'Отказало всё одновременно — впервые в истории медицины. Синдром назвали его именем.',ep:'Синдром Лёхи назван в его честь'},
- tema:{ok:['Тёма сделал {m} так, что задрожали гири. Бандана набекрень, борода в мыле. Зал аплодирует стоя.','Тёма раздавил {m} и рычит. Легенда.'],
+ tema:{ok:['Тёма сделал {m} так, что задрожали гири. Борода в мыле, улыбка до ушей. Зал аплодирует стоя.','Тёма раздавил {m} и рычит. Легенда.'],
   no:['Тёма пошёл на {m}, но на середине поймал мутного. Стоит на одном колене, смотрит в вечность. Вечность смотрит в ответ.','Не покорилось: Тёма слишком мощный для такой тонкой работы. Снаряд просил пощады.'],
   hurt:['Тёма сделал {m} на злости, поймал мутного — и тут же расплата.','Тёма ушёл в {m} так мощно, что тело не успело за бородой.'],
   ko:'Поймал такого мутного, что опустился на одно колено и больше не встал. Теперь он стоит в Берлоге как памятник. Новички трогают бороду на удачу.',ep:'Памятник в углу зала'},
@@ -514,6 +686,14 @@ const TXT={
   no:['Гриша так долго выстраивал идеальную технику под {m}, что таймер закончился. Технически он не провалился. Технически.','Гриша вспомнил три исследования про {m} и засомневался во всех трёх. Попытка не засчитана.'],
   hurt:['Гриша сделал {m} абсолютно правильно, но гравитация не читала его конспект.','У Гриши был идеальный расчёт. Расчёт не учёл реальность.'],
   ko:'Нашёл в технике ошибку, у которой нет решения. Ушёл писать диссертацию. Из Берлоги — в библиотеку. Навсегда.',ep:'Ушёл в науку'},
+ fedot:{ok:['Федот сделал {m} так чисто, что Гриша достал телефон снимать обучающее видео.','Федот показал {m} по учебнику. Потом сел и полчаса дышал, как паровоз: два повтора для него уже многоповторка.'],
+  no:['Федот начал {m} идеально. Первый повтор — шедевр, второй — терпимо, на третьем он лёг на пол и попросил воды и маму.','Техника у Федота безупречная. Дыхалка — нет. Воздух кончился раньше, чем движение.'],
+  hurt:['Федот сделал {m} идеально, но на двадцатом повторе организм напомнил, что подписывался на пять.','Федот пошёл на {m} с безупречной техникой и закончившимся кислородом. Тело выбрало технику отказа.'],
+  ko:'Федот сделал один идеальный повтор, потом сорок неидеальных — и организм подал заявление об уходе. Без отработки.',ep:'Задохнулся на многоповторке'},
+ temik:{ok:['Тёмик сделал {m} на чистой силе. Техники там не было, но снаряд об этом не узнал.','Тёмик сделал {m}. Тёма с другого конца зала крикнул: «Это я!» Нет, Тёма, не ты.'],
+  no:['Тёмик пошёл на {m}, но гибкости хватило ровно на то, чтобы завязать шнурки. И то не оба.','Тёмик сделал всё силой. Жаль, что тут нужна была ловкость. Снаряд в шоке, Тёмик на полу.'],
+  hurt:['Тёмик вложился в {m} всем весом. Вес победил.','Тёмик пошёл на {m} мощно и не глядя. Остановило его что-то хрустнувшее.'],
+  ko:'Тёмик обнял гриф слишком крепко. Гриф выжил, Тёмик — нет. Тёма до сих пор всем объясняет, что выбыл не он.',ep:'Обнял гриф слишком крепко'},
 };
 const REACT={
  leha:'Лёха: «У меня, кстати, тоже это болит. Посочувствую потом, сейчас поясница».',
@@ -521,6 +701,8 @@ const REACT={
  sanya:'Саня: «Я за него допашу». Не допашет, но спасибо.',
  dima:'Дима молча сделал сто бёрпи в честь павшего. Потом ещё сто. Его попросили остановиться.',
  grisha:'Гриша: «Статистически это было неизбежно». И отвернулся, чтобы никто не видел слёз.',
+ fedot:'Федот провёл минуту молчания. Идеально ровную, по технике. Потом всё-таки запыхался.',
+ temik:'Тёмик снял камуфляжную футболку и накрыл ею павшего. Это высшая честь в Берлоге.',
 };
 const QUIT={
  leha:['Лёха смотрит на свои бинты: «Пацаны, у меня болит даже то, что уже болело. Я, наверное, всё».','Ушёл лечиться. Навсегда'],
@@ -528,6 +710,8 @@ const QUIT={
  sanya:['Саня: «Я пахал. Честно пахал. Но, кажется, это пашня пашет меня».','Ушёл пахать на дачу'],
  dima:['Дима впервые сел. Просто сел. Все в шоке. «Дима, ты чего?» — «Я подумал. Может, в шахматы?»','Ушёл в шахматы. Херачит блиц'],
  grisha:['Гриша закрыл блокнот: «По моим расчётам, следующая травма будет критической. Предлагаю выйти из эксперимента».','Ушёл в науку. Пишет статью о вас'],
+ fedot:['Федот: «Я сделал один идеальный повтор. Больше мне в жизни не надо. Пацаны, я — всё».','Ушёл делать один повтор в день'],
+ temik:['Тёмик собрал сумку: «Пацаны, нас тут два Тёмы. Одного хватит».','Ушёл, чтобы Тёма остался один'],
 };
 const SPOT={
  leha:{r:.06,mis:.22,t:'У Лёхи посреди страховки отказала спина. Теперь страховать надо двоих.'},
@@ -535,6 +719,8 @@ const SPOT={
  sanya:{r:.08,mis:.25,t:'Саня очень пытался страховать. Не получилось — руки поймали воздух.'},
  dima:{r:.1,mis:.15,t:'Дима так рьяно страховал, что сделал движение сам. Попытка не засчитана, зато все целы.'},
  grisha:{r:.13,mis:.08,t:'Гриша начал объяснять биомеханику прямо во время подхода. Сбил концентрацию — попытка не засчитана.'},
+ fedot:{r:.1,mis:.16,t:'Федот страховал по всем правилам, но на тридцатой секунде запыхался и сел. Страховать стало некому.'},
+ temik:{r:.14,mis:.12,t:'Тёмик поймал так крепко, что вместе с героем поймал и пол.'},
 };
 
 /* ---------- способности ---------- */
@@ -544,6 +730,8 @@ const AB={
  sanya:{n:'Перепахать',d:'провалил без травмы — сразу ещё раз, попытка не тратится'},
  dima:{n:'Режим зверя',d:'+30% к шансу, риск травмы 30%, за успех +2 к духу'},
  grisha:{n:'Расчёт',d:'заранее показывает, чем кончится подход при каждом способе'},
+ fedot:{n:'Показательный',d:'Федот показывает движение идеально: весь день у всех +15% к шансу и −5% к риску'},
+ temik:{n:'Железная страховка',d:'Тёмик ловит так, что на этом подходе травмы не будет'},
 };
 const abOk=k=>!S.ab[k]&&!S.dead[k];
 /* ---------- комплекс дня ---------- */
@@ -570,8 +758,8 @@ const clearRun=()=>{try{localStorage.removeItem('neist-run')}catch(e){}};
 
 /* ---------- состояние ---------- */
 let S;
-function newState(){const z=()=>({leha:0,tema:0,sanya:0,dima:0,grisha:0});
-  return {day:0,hp:{leha:3,tema:3,sanya:3,dima:3,grisha:3},inj:{leha:{},tema:{},sanya:{},dima:{},grisha:{}},injN:z(),rest:z(),pill:z(),asked:{},dead:{},how:{},cause:{},dizzy:{},sick:{},gear:{},gearUsed:{},inv:{},money:10000,
+function newState(){const z=()=>Object.fromEntries(ORDER.map(k=>[k,0]));
+  return {day:0,hp:Object.fromEntries(ORDER.map(k=>[k,3])),inj:Object.fromEntries(ORDER.map(k=>[k,{}])),injN:z(),rest:z(),pill:z(),asked:{},dead:{},how:{},cause:{},dizzy:{},sick:{},gear:{},gearUsed:{},inv:{},money:10000,
   morale:5,learned:[],failed:[],tech:0,warm:0,rage:0,tries:0,events:[],stats:{ok:0,no:0,hurt:0},deadOrder:[],final:{r:0,w:0},ab:{},fate:null,bench:{}}}
 const alive=()=>ORDER.filter(k=>!S.dead[k]);
 const ready=()=>alive().filter(k=>!S.dizzy[k]&&!S.rest[k]&&!S.sick[k]);
@@ -629,8 +817,8 @@ function propSVG(t,anim){
   if(t==='bar')return `<svg viewBox="0 0 100 100" preserveAspectRatio="none"><g class="${anim?'bar-up':''}" style="transform-box:fill-box"><rect x="34" y="82" width="32" height="1.4" fill="#bbb"/><rect x="33" y="74" width="3" height="18" rx="1" fill="#e03a2f"/><rect x="64" y="74" width="3" height="18" rx="1" fill="#e03a2f"/></g></svg>`;
   return '';
 }
-function showActor(k,cls='a-in',mood='',forceAlive){
-  const a=$('#actor');a.innerHTML=k?`<div>${S.dead[k]&&!forceAlive?tomb(k,S.how[k]):hero(k,mood,S.inj[k])}</div>`:'';
+function showActor(k,cls='a-in',mood='',forceAlive,pose=null){
+  rigT++;const a=$('#actor');a.innerHTML=k?`<div>${S.dead[k]&&!forceAlive?tomb(k,S.how[k]):hero(k,mood,S.inj[k],'',pose&&POSE[pose])}</div>`:'';
   const d=a.firstElementChild;if(d&&cls&&!calm)d.className=cls;
 }
 function painFx(part,txt){
@@ -659,7 +847,7 @@ function status(k){
 }
 function team(){
   $('#team').innerHTML=ORDER.map(k=>{const d=S.dead[k],can=pickable.includes(k);
-    return `<div class="card ${d?'dead':''} ${can?'pick':''} ${!d&&!can&&pickable.length?'off':''}" data-k="${k}" data-out="${{quit:'УШЁЛ',poison:'СКОРАЯ',steam:'СВАРИЛСЯ'}[S.how[k]]||'ВЫБЫЛ'}" ${can?'role="button" tabindex="0"':''} aria-label="${H[k].n}">${d?tomb(k,S.how[k]):hero(k,S.dizzy[k]?'dizzy':S.hp[k]===1?'sad':'',S.inj[k])}<b>${H[k].n}</b><div class="hp">${d?'—':'♥'.repeat(S.hp[k])+'♡'.repeat(3-S.hp[k])}</div><div class="inj">${d?'':injList(k)}</div>${!d&&S.gear[k]&&S.gear[k]!=='none'?`<div class="gr">${GBY[S.gear[k]].n}</div>`:''}${!d&&!S.ab[k]?`<div class="abl">★ ${AB[k].n}</div>`:''}<div class="st">${status(k)}</div></div>`}).join('');
+    return `<div title="${H[k].n}: ${H[k].trait}" class="card ${d?'dead':''} ${can?'pick':''} ${!d&&!can&&pickable.length?'off':''}" data-k="${k}" data-out="${{quit:'УШЁЛ',poison:'СКОРАЯ',steam:'СВАРИЛСЯ'}[S.how[k]]||'ВЫБЫЛ'}" ${can?'role="button" tabindex="0"':''} aria-label="${H[k].n}">${d?tomb(k,S.how[k]):hero(k,S.dizzy[k]?'dizzy':S.hp[k]===1?'sad':'',S.inj[k])}<b>${H[k].n}</b><div class="hp">${d?'—':'♥'.repeat(S.hp[k])+'♡'.repeat(3-S.hp[k])}</div><div class="inj">${d?'':injList(k)}</div>${!d&&S.gear[k]&&S.gear[k]!=='none'?`<div class="gr">${GBY[S.gear[k]].n}</div>`:''}${!d&&!S.ab[k]?`<div class="abl" title="Способность: ${AB[k].n}">★</div>`:''}<div class="st">${status(k)===H[k].trait&&!d?'':status(k)}</div></div>`}).join('');
   $$('.card.pick').forEach(c=>{const f=()=>{sClick();onPick&&onPick(c.dataset.k)};c.onclick=f;c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
 }
 function story(who,paras,acts,extra=''){
@@ -668,7 +856,8 @@ function story(who,paras,acts,extra=''){
   $$('#story .acts button').forEach(b=>b.onclick=()=>{sClick();acts[+b.dataset.i].f()});
   hud();team();fitM(acts.length>0);
 }
-function fitM(has){if(innerWidth>820||!$('#game.on'))return;requestAnimationFrame(()=>{const st=$('#story');if(!st)return;const r=st.getBoundingClientRect(),bh=calm?'auto':'smooth';
+let HOLD=0,fitN=0;
+function fitM(has){if(innerWidth>820||!$('#game.on'))return;const my=++fitN,w=has?Math.max(0,HOLD-performance.now()):0;(f=>setTimeout(()=>{if(my===fitN)requestAnimationFrame(f)},w))(()=>{const st=$('#story');if(!st)return;const r=st.getBoundingClientRect(),bh=calm?'auto':'smooth';
   if(has){if(r.bottom>innerHeight-4){const dy=Math.min(r.bottom-innerHeight+12,r.top-6);if(dy>0)scrollBy({top:dy,behavior:bh})}}
   else{const g=$('#stage').getBoundingClientRect();if(g.top<0)scrollBy({top:g.top-8,behavior:bh})}})}
 function choose(who,paras,keys,cb){story(who,paras,[]);pickable=keys;onPick=cb;team()}
@@ -735,14 +924,14 @@ function dayIntro(){
   const back=[];
   for(const k of alive()){
     if(S.rest[k]){S.rest[k]--;if(!S.rest[k]){const p=healPart(k);back.push(`${H[k].n} вернулся с дивана${p?`: ${p} полегче, +1 ♥`:''}.`)}}
-    if(S.pill[k]){S.pill[k]--;if(!S.pill[k])back.push(`У ${H[k].n==='Лёха'?'Лёхи':H[k].n==='Тёма'?'Тёмы':H[k].n==='Саня'?'Сани':H[k].n==='Дима'?'Димы':'Гриши'} закончилось действие таблеток. Всё, что болело, снова болит.`)}
+    if(S.pill[k]){S.pill[k]--;if(!S.pill[k])back.push(`У ${GENI[k]} закончилось действие таблеток. Всё, что болело, снова болит.`)}
   }
   if(guard())return;
   dayMenu(back);
 }
 function dayMenu(back=[]){
   const m=MOVES[S.day];showProp('');showActor(null);
-  if(S.day===0&&!S.introAb){S.introAb=1;back=[...back,`У каждого есть своя способность ★ — один раз за игру. Лёха: «${AB.leha.n}», Тёма: «${AB.tema.n}», Саня: «${AB.sanya.n}», Дима: «${AB.dima.n}», Гриша: «${AB.grisha.n}».`]}
+  if(S.day===0&&!S.introAb){S.introAb=1;back=[...back,`У каждого есть своя способность ★ — один раз за игру. ${ORDER.map(k=>`${H[k].n}: «${AB[k].n}»`).join(', ')}. Звёздочка на карточке — способность ещё не потрачена.`]}
   if(S.day===0&&S.daily&&!S.dailyShown){S.dailyShown=1;const dm=DMODS.find(x=>x.id===S.daily.mod);back=[`Комплекс дня: у всех игроков сегодня одинаковые условия. Особенность — ${dm.n}: ${dm.d}.`,...back]}
   saveRun('day');
   const gr=!S.dead.grisha;
@@ -751,6 +940,7 @@ function dayMenu(back=[]){
     ...(S.geared?[{t:'Переодеться (коробка потеряшек)',d:'передать вещи друг другу под сегодняшнее движение',f:()=>gearScreen(()=>dayMenu())}]:[]),
     {t:gr?'Полная разминка по методичке Гриши':'Полная разминка Михалыча',d:'риск травм сегодня −6%, но скучно: −1 дух',f:()=>{S.warm=-.06;mor(-1);attempt()}},
     {t:'Обычная разминка',d:'без бонусов и штрафов',f:()=>{attempt()}},
+    ...(abOk('fedot')&&!S.rest.fedot&&S.demo!==S.day?[{t:'★ Показательный подход Федота',d:'способность Федота: весь день у всех +15% к шансу и −5% к риску, разминку выбираешь как обычно',f:()=>{S.ab.fedot=1;S.demo=S.day;dayMenu([`Федот вышел в центр Берлоги и показал «${m.N}» идеально — медленно, по фазам, со всех сторон. Все запомнили. Сам Федот потом десять минут дышал в пакет.`])}}]:[]),
     ...(abOk('leha')?[{t:'★ Больничный от Лёхи',d:'способность Лёхи: '+AB.leha.d,f:()=>{S.ab.leha=1;const r=alive().map(k=>{const p=healPart(k);if(!p)heal(k,1);return p?`${N(k)} — ${p}`:null}).filter(Boolean);S.failed.push(S.day);mor(1);
       story('Лёха',['Лёха достал из шкафчика пачку больничных. Откуда — лучше не спрашивать. «Пацаны, у нас карантин. По спине».',{t:`Все отлежались: +1 ♥ каждому.${r.length?' Полегче: '+r.join(', ')+'.':''} «${m.N}» уходит в «потом». Дух +1.`,c:'res'}],[{t:'Дальше',primary:1,f:endDay}])}}]:[]),
     {t:'Без разминки, сразу в бой',d:'риск травм сегодня +9%, зато весело: +1 дух',f:()=>{S.warm=.09;mor(1);attempt()}},
@@ -760,7 +950,7 @@ function attempt(){
   if(guard())return;
   const m=MOVES[S.day],r=ready();
   if(!r.length){story(null,['Все либо выбыли, либо лежат со льдом, либо поймали мутного. Михалыч вздыхает и записывает движение в «потом».'],[{t:'Дальше',primary:1,f:()=>{S.failed.push(S.day);endDay()}}]);return}
-  choose(null,[`Кто идёт на <b>${m.n}</b>? Попытка ${S.tries+1} из 2. Выбери героя справа.`,{t:`Нагрузка на: ${m.parts.map(p=>PARTS[p]).join(', ')}. Старые травмы этих мест снижают шанс и повышают риск.`,c:'warn'}],r,k=>approach(k,null));
+  choose(null,[`Кто идёт на <b>${m.n}</b>? Попытка ${S.tries+1} из 2. Выбери героя на карточке.`,{t:`Нагрузка на: ${m.parts.map(p=>PARTS[p]).join(', ')}. Старые травмы этих мест снижают шанс и повышают риск.`,c:'warn'}],r,k=>approach(k,null));
 }
 function chanceOf(k,m,ap,final,spot){
   let p=final?.12+.05*S.learned.length:m.p;
@@ -770,6 +960,9 @@ function chanceOf(k,m,ap,final,spot){
   if(k==='dima')p+=.1;
   if(k==='grisha')p+=t==='tech'?.15:t==='both'?.08:t==='power'?-.05:0;
   if(k==='sanya')p+=rnd(-.25,.25);
+  if(k==='fedot')p+=t==='tech'?(final?0:.12):t==='base'?-.12:final?-.1:-.03;
+  if(k==='temik')p+=t==='power'?.15:t==='both'?.03:t==='tech'?-.12:0;
+  if(S.demo===S.day&&!final)p+=.15;
   if(ap==='tech')p+=.05+(S.dead.grisha?0:.03)+S.tech;
   if(ap==='rage')p+=t==='power'||t==='both'?.3:.15;
   if(ap==='beast')p+=.3;
@@ -778,14 +971,14 @@ function chanceOf(k,m,ap,final,spot){
   p+=(S.morale-5)*.015;
   const pen=partPen(k,m);p-=pen.p;
   let inj=ap==='tech'?.13:ap==='norm'||ap==='rage'?.22:ap==='beast'?.3:.42;
-  if(k==='leha')inj+=.12;if(k==='dima'&&ap==='max')inj+=.05;if(ap==='max'&&S.rage)inj-=.08;if(final)inj+=.05;inj+=(final?.04:.014*S.day)+DM('risk');
+  if(k==='leha')inj+=.12;if(k==='temik')inj-=.03;if(S.demo===S.day&&!final)inj-=.05;if(k==='dima'&&ap==='max')inj+=.05;if(ap==='max'&&S.rage)inj-=.08;if(final)inj+=.05;inj+=(final?.04:.014*S.day)+DM('risk');
   inj+=pen.i+S.warm;if(spot)inj-=SPOT[spot].r;
   const G=GBY[S.gear[k]];if(G&&G.bonus)p+=G.bonus(m);
   const MM=misOf(k,m);if(MM){p-=MM.pen;inj+=MM.inj}
   const injRaw=clamp(inj,.02,.75),prot=G?m.parts.reduce((a,pt)=>a+(G.prot[pt]||0),0)/m.parts.length:0;
-  return {p:clamp(p,.05,.9),inj:clamp(inj*(1-prot),.02,.75),injRaw,pen};
+  const bear=S.bear&&k!=='temik';return {p:clamp(p,.05,.9),inj:bear?0:clamp(inj*(1-prot),.02,.75),injRaw:bear?0:injRaw,pen};
 }
-const HINT={leha:'Лёха уже держится за поясницу. Заранее.',tema:'Тёма разминает шею. Борода готова.',sanya:'Саня настраивается пахать. Лицо решительное.',dima:'Дима уже начал. Его никто не просил.',grisha:'Гриша достал блокнот с расчётами.'};
+const HINT={leha:'Лёха уже держится за поясницу. Заранее.',tema:'Тёма разминает шею. Борода готова.',sanya:'Саня настраивается пахать. Лицо решительное.',dima:'Дима уже начал. Его никто не просил.',grisha:'Гриша достал блокнот с расчётами.',fedot:'Федот проверяет технику в зеркале и заранее дышит.',temik:'Тёмик разминает плечи. Тёма рядом тоже разминает плечи. Михалыч путается.'};
 function approach(k,spot){
   const final=S.day>=7,m=final?FINAL[S.final.r]:MOVES[S.day];
   showActor(k,'a-in');if(!final)showProp(m.prop||'');
@@ -795,6 +988,7 @@ function approach(k,spot){
   {const G=GBY[S.gear[k]];if(G&&G.id!=='none'){const b=G.bonus?G.bonus(m):0,pr=m.parts.filter(pt=>G.prot[pt]).map(pt=>PARTS[pt]);paras.push({t:`Экипировка: ${G.n}${b?` (+${Math.round(b*100)}% шанс)`:''}${pr.length?`, защищает: ${pr.join(', ')}`:''}.`,c:'big'})}}
   {const MM=misOf(k,m);if(MM)paras.push({t:`⚠ ${GBY[S.gear[k]].n} — не для этого: ${MM.w}. Шанс −${Math.round(MM.pen*100)}%${MM.inj?`, риск +${Math.round(MM.inj*100)}%`:''}, возможны курьёзы.`,c:'warn'})}
   if(S.pill[k])paras.push({t:'На таблетках: старые травмы не мешают. Но если прилетит новая — организм может выключиться насовсем.',c:'warn'});
+  if(S.bear&&k!=='temik')paras.push({t:'Тёмик встал рядом и расставил руки. Травмы на этом подходе не будет.',c:'big'});
   if(S.fate)paras.push({t:'Гриша всё посчитал. «Погрешность — экипировка и страховка. Их я не учитываю».',c:'big'});
   let extra='';
   if(m.spot){const c=ready().filter(x=>x!==k);
@@ -806,6 +1000,7 @@ function approach(k,spot){
     {t:'До талого',d:st('max'),f:()=>resolve(k,'max',spot)},
     ...(k==='tema'&&abOk('tema')?[{t:'★ Мутный рывок',d:st('rage')+' · потом мутный до конца дня',f:()=>{S.ab.tema=1;resolve(k,'rage',spot)}}]:[]),
     ...(k==='dima'&&abOk('dima')?[{t:'★ Режим зверя',d:st('beast')+' · за успех +2 к духу',f:()=>{S.ab.dima=1;resolve(k,'beast',spot)}}]:[]),
+    ...(k!=='temik'&&abOk('temik')&&!S.bear&&!S.rest.temik&&!S.sick.temik?[{t:'★ Железная страховка',d:'способность Тёмика: на этом подходе травмы не будет',f:()=>{S.ab.temik=1;S.bear=1;approach(k,spot)}}]:[]),
     ...(abOk('grisha')&&!S.fate?[{t:'★ Гриша считает',d:'способность Гриши: покажет исход каждого способа',f:()=>{S.ab.grisha=1;S.fate={a:Math.random(),b:Math.random()};approach(k,spot)}}]:[]),
     {t:'← Другой герой',d:'передумал',f:()=>final?finalRound():attempt()}],extra);
   $$('#story .spot button').forEach(b=>b.onclick=()=>{sClick();approach(k,b.dataset.s||null)});
@@ -814,7 +1009,7 @@ function resolve(k,ap,spot){
   bump('hero-'+k);
   const final=S.day>=7,m=final?FINAL[S.final.r]:MOVES[S.day];
   const r=chanceOf(k,m,ap,final,spot);
-  const F=S.fate;S.fate=null;const xr=F?F.b:Math.random();let ok=(F?F.a:Math.random())<r.p,hurtRoll=xr<r.inj,saved=!hurtRoll&&xr<r.injRaw,mis='',spotHurt=false,gearTxt='',forcePart=null;
+  const F=S.fate;S.fate=null;const bearOn=S.bear&&k!=='temik';S.bear=0;const xr=F?F.b:Math.random();let ok=(F?F.a:Math.random())<r.p,hurtRoll=xr<r.inj,saved=!hurtRoll&&xr<r.injRaw,mis='',spotHurt=false,gearTxt='',forcePart=null;
   const G=GBY[S.gear[k]];
   const MM=misOf(k,m);
   if(!gearTxt&&MM&&chance(.4)){gearTxt=pick(MM.t).replace('{n}',H[k].n);ok=false;saved=false;
@@ -826,11 +1021,12 @@ function resolve(k,ap,spot){
     if(spot==='dima'||spot==='grisha'){ok=false;hurtRoll=false}}
   if(final&&hurtRoll&&ok&&chance(.5))ok=false;
   if(!final)S.tries+=ap==='tech'?2:1;
-  showProp(final?'':m.prop||'',true);showActor(k,calm?'':m.a);
+  const seqs=final?COMBO[S.final.r]:[m.a],MS=calm?100:final?3000:2200;showProp('');
+  if(calm)showActor(k,'','effort');else playRig(k,seqs,ap==='max'||ap==='beast'||ap==='rage'?'roar':ap==='tech'?'':'effort',MS);
   story(H[k].n,[ap==='rage'?'Тёма уходит в мутный рывок…':ap==='beast'?'Дима включает режим зверя…':ap==='max'?`${H[k].n} идёт до талого…`:ap==='tech'?`${H[k].n} делает по технике…`:`${H[k].n} делает…`],[]);
   setTimeout(()=>{
     showProp(final?'':m.prop||'',false);
-    const T=TXT[k],paras=[];let died=false,part=null,pillKO=false;
+    if(!calm)HOLD=performance.now()+1300;const T=TXT[k],paras=[];let died=false,part=null,pillKO=false;
     if(mis)paras.push({t:mis,c:'warn'});
     if(gearTxt)paras.push({t:gearTxt,c:'warn'});
     if(saved&&G)paras.push({t:`Чуть не травмировался, но спасла экипировка: ${G.n.toLowerCase()}. Кто бы мог подумать.`,c:'res'});
@@ -842,32 +1038,34 @@ function resolve(k,ap,spot){
     }
     if(spotHurt&&!S.dead.leha){const ld=injure('leha','back',1);paras.push({t:ld?`Лёха выбыл прямо на страховке. ${TXT.leha.ko}`:'Лёха: −1 ♥, спина.',c:'warn'});}
     if(died){
-      sCrack();showActor(k,'i-'+part,'sad',true);painFx(part,'ХРУСТЬ!');
-      setTimeout(()=>{sDead();showActor(k,'i-ko','sad',true)},1300);
+      sCrack();showActor(k,'i-'+part,'pain',true,'h'+part[0].toUpperCase()+part.slice(1));painFx(part,'ХРУСТЬ!');
+      setTimeout(()=>{sDead();showActor(k,'i-ko','dizzy',true)},1300);
       setTimeout(()=>showActor(k,'rise'),3500);
       paras.push(`${fillM(pick(T.hurt),m)} ${cap(pick(PART_TXT[part]))}.`);
       paras.push({t:pillKO?`${H[k].n} выбыл. Таблетки заглушили боль, но не травму — организм просто выключился.`:`${H[k].n} выбыл. ${T.ko}`,c:'res'});
       const others=alive();if(others.length)paras.push(REACT[pick(others)]);
       mor(-2);floatTxt('−'+H[k].n,'#ff3b2f');
     }else if(hurtRoll){
-      sCrack();showActor(k,'i-'+part,'sad');painFx(part);
+      sCrack();showActor(k,'i-'+part,'pain',false,'h'+part[0].toUpperCase()+part.slice(1));painFx(part);
       paras.push(`${fillM(pick(T.hurt),m)} ${cap(pick(PART_TXT[part]))}.`);
       paras.push({t:`${ok?'Движение всё-таки засчитано!':'Движение не засчитано.'} Травма: ${PARTS[part]} (${S.inj[k][part]>=3?'тяжёлая':S.inj[k][part]===2?'серьёзная':'лёгкая'}). ♥ осталось: ${S.hp[k]}.`,c:'res'});
       floatTxt('−♥ '+PARTS[part],'#ff3b2f');
-    }else if(ok){sWin();showActor(k,'a-win');paras.push(fillM(pick(T.ok),m));floatTxt('Есть!','#9ff0bd');if(ap==='max')mor(1);if(ap==='beast'){mor(2);paras.push({t:'Режим зверя! Дима рычит, Берлога рычит в ответ. Дух +2.',c:'res'})}if(S.gear[k]==='lucky'){mor(1);paras.push('Счастливые трусы снова сработали. Запах тоже.')}}
-    else{sFail();showActor(k,k==='tema'?'a-knee':'a-fail',k==='tema'?'dizzy':'sad');paras.push(fillM(pick(T.no),m))}
+    }else if(ok){sWin();if(calm)showActor(k,'','joy',false,'win');else playRig(k,['win'],'joy',1600);paras.push(fillM(pick(T.ok),m));floatTxt('Есть!','#9ff0bd');if(ap==='max')mor(1);if(ap==='beast'){mor(2);paras.push({t:'Режим зверя! Дима рычит, Берлога рычит в ответ. Дух +2.',c:'res'})}if(S.gear[k]==='lucky'){mor(1);paras.push('Счастливые трусы снова сработали. Запах тоже.')}}
+    else{sFail();const fl=k==='tema'?['kneel','dizzy','kneel']:['fail','sad','sit'];if(calm)showActor(k,'',fl[1],false,fl[2]);else playRig(k,[fl[0]],fl[1],1300);paras.push(fillM(pick(T.no),m))}
     if(ap==='rage'&&!died){S.dizzy.tema=1;paras.push({t:'Мутный рывок отработал. Тёма опустился на одно колено — до конца дня он декорация.',c:'warn'})}
     else if(!died&&k==='tema'&&ap!=='tech'&&chance(.4)){S.dizzy.tema=1;paras.push('Тёма поймал мутного и опустился на одно колено. На сегодня он — декорация.')}
     if(ok&&!died)S.stats.ok++;else S.stats.no++;
     const okEff=ok&&!died;
+    if(final&&okEff&&k==='fedot'&&ap==='tech'&&S.final.r===2)S.etalon=1;
     const cont=()=>afterAttempt(k,okEff,final,m);
     if(guard2(paras))return;
+    if(bearOn&&!died)paras.push({t:'Тёмик поймал. Железная страховка: ни царапины.',c:'res'});
     if(hurtRoll&&!died)treat(k,part,paras,cont);
     else if(k==='sanya'&&!okEff&&!died&&abOk('sanya')){story(H[k].n,[...paras,{t:'Саня смотрит на снаряд. Снаряд смотрит на Саню. Перепахать?',c:'big'}],[
       {t:'★ Перепахать',d:'способность Сани: ещё раз, попытка не тратится',primary:1,f:()=>{S.ab.sanya=1;if(!final)S.tries-=ap==='tech'?2:1;resolve(k,ap,spot)}},
       {t:'Смириться',f:()=>{const pr=final?finalPrefix(okEff,paras):paras;afterAttemptStory(k,okEff,final,m,pr)}}])}
     else{const pr=final?finalPrefix(okEff,paras):paras;cont.paras=pr;afterAttemptStory(k,okEff,final,m,pr)}
-  },calm?100:1700);
+  },MS);
 }
 function guard2(paras){
   if(!alive().length){story(null,paras,[{t:'Это конец?',primary:1,f:ending}]);return true}
@@ -942,7 +1140,7 @@ const EVENTS=[
    {t:'Фото в прыжке с ящика',d:'для истории. И для травмпункта',f:()=>{mor(2);const v=pick(alive());if(chance(.4)){const d=injure(v,'ankle',1);return d?`Фото легендарное. ${H[v].n} приземлился неудачно и выбыл. Фото стало памятным в другом смысле.`:`Фото легендарное. ${H[v].n} приземлился на ребро стопы: голеностоп, −1 ♥.`}return 'Все в воздухе, все приземлились. Фото уходит в общий чат и становится легендой.'}}]},
  {t:'Михалыч объявил «лёгкую разминку». Все знают, что это значит.',c:[
    {t:'Сделать как сказано',d:'доверяем тренеру',f:()=>{const v=pick(alive());const d=injure(v,pick(['back','knee']),1);mor(1);return d?`Лёгкая разминка длилась сорок минут. ${H[v].n} её не пережил.`:`Лёгкая разминка длилась сорок минут. ${H[v].n} оставил на ней кусок здоровья: −1 ♥.`}},
-   {t:'Отправить Диму вместо всех',d:'он справится за пятерых',f:()=>{if(!S.dead.dima){if(chance(.3)){const d=injure('dima','back',1);return d?'Дима сделал разминку за пятерых. Организм посчитал это пятью разминками. Дима выбыл.':'Дима сделал разминку за всех пятерых. Спина посчитала это за пять: −1 ♥.'}mor(1);return 'Дима сделал разминку за всех. Ему понравилось. Он предлагает так каждый раз.'}mor(-1);return 'Димы больше нет с нами. Разминку пришлось делать самим.'}}]},
+   {t:'Отправить Диму вместо всех',d:'он справится за семерых',f:()=>{if(!S.dead.dima){if(chance(.3)){const d=injure('dima','back',1);return d?'Дима сделал разминку за семерых. Организм посчитал это семью разминками. Дима выбыл.':'Дима сделал разминку за всех семерых. Спина посчитала это за семь: −1 ♥.'}mor(1);return 'Дима сделал разминку за всех. Ему понравилось. Он предлагает так каждый раз.'}mor(-1);return 'Димы больше нет с нами. Разминку пришлось делать самим.'}}]},
  {t:'После тренировки Дима зовёт всех в сауну: «Кто последний выйдет — тот и неистовый».',c:[
    {t:'Сидеть до последнего',d:'честь Берлоги на кону',f:()=>{const r=[];for(const k of alive())if(chance(.35)){const d=injure(k,'head',1);r.push(d?`${H[k].n} перегрелся, приложился головой о полок и выбыл`:`${H[k].n} приложился головой о полок`)}mor(1);return r.length?r.join('. ')+'. Зато теперь все неистовые.':'Сидели сорок минут. Вышли красные, гордые и почему-то друзьями ещё сильнее.'}},
    {t:'Выйти через десять минут',d:'здоровье дороже',f:()=>{alive().forEach(k=>heal(k,1));mor(-1);return 'Вышли вовремя, все +1 ♥. Дима остался внутри и обиделся. Говорит, сидел ещё час.'}}]},
@@ -979,6 +1177,24 @@ const EVENTS=[
  {ny:1,t:'Тайный Санта в Берлоге. Лёхе досталась грелка, Диме — гиря с бантиком, Грише — книга «Кроссфит для чайников».',c:[
    {t:'Обменяться подарками',d:'по справедливости',f:()=>{heal('leha',1);mor(1);return 'Грелку отдали Лёхе насовсем: ему нужнее. Лёха +1 ♥. Гриша прочитал книгу за вечер и нашёл в ней четыре ошибки. Дух +1.'}},
    {t:'Передарить всё Михалычу',d:'тренеру приятно',f:()=>{mor(2);return 'Михалыч получил грелку, гирю и книгу. Растрогался, сел на гирю, положил книгу на грелку и сказал: «Вот теперь я как вы». Дух +2.'}}]},
+ {req:'fedot',t:'Михалыч объявил разминку на сто повторов. Федот сделал пять — таких красивых, что зал замолчал. На шестом замолчал сам Федот.',c:[
+   {t:'Поделить сотню на всех',d:'по-братски',f:()=>{mor(1);heal('fedot',1);return 'Федоту оставили пять, остальное разобрали. Дима забрал шестьдесят и обиделся, что мало. Федот отдышался: +1 ♥, дух +1.'}},
+   {t:'Пусть доделает сам',d:'50% — прорыв, 50% — травма',f:()=>{if(chance(.5)){mor(3);return 'Федот доделал сотню! Последние сорок повторов он не помнит. Михалыч повесил над ящиками табличку «Здесь дышал Федот». Дух +3.'}const d=injure('fedot',pick(['knee','back']),1);return d?'На семьдесят первом повторе Федот лёг идеально ровно, по технике. И не встал.':`На семьдесят первом повторе техника закончилась вместе с воздухом. Федот: ${injList('fedot')}.`}}]},
+ {req:'fedot',t:'Федот снимает обучающее видео «Идеальный рывок. Часть первая: как подойти к штанге». Идёт четырнадцатый дубль. К штанге он пока не подошёл.',c:[
+   {t:'Смотреть и учиться',d:'техника на тренировке точнее, но скучно',f:()=>{S.tech+=.1;mor(-1);return 'К сороковой минуте Федот дошёл до штанги. Все запомнили, куда ставить пятки. Лёха уснул стоя — тоже технично. Следующая тренировка пойдёт точнее, дух −1.'}},
+   {t:'Озвучить видео и слить в чат',d:'Федот простит. Когда отдышится',f:()=>{mor(2);return 'Дима наложил звук закипающего чайника. Видео набрало больше просмотров, чем все сторис «Гламура». Федот сказал, что чайник дышит неправильно. Дух +2.'}}]},
+ {req:['fedot','dima'],t:'Спор в раздевалке: что лучше — пять идеальных повторов Федота или пятьсот страшных Диминых? Михалыч достал свисток.',c:[
+   {t:'Ставить на качество',d:'Федот показывает класс',f:()=>{if(chance(.6)){S.tech+=.08;mor(1);return 'Федот сделал пять. Михалыч вытер слезу. Дима в это время сделал триста, но никто не смотрел. Дух +1, техника точнее.'}mor(-1);return 'Федот сделал четыре и попросил перерыв. Дима сделал перерыв за него — двести бёрпи. Дух −1.'}},
+   {t:'Ставить на количество',d:'Дима уже начал',f:()=>{mor(2);if(chance(.35)){const d=injure('dima','wrist',1);return d?'Дима сделал четыреста девяносто девять. На пятисотом выбыл. Спор признан ничьей.':'Дима сделал пятьсот. На четырёхсотом запястье попросило слова, но ему не дали. Дима: запястье, −1 ♥. Дух +2.'}return 'Дима сделал пятьсот двадцать, потому что сбился. Федот насчитал в них один правильный. Дух +2.'}}]},
+ {req:['tema','temik'],t:'Михалыч крикнул: «Тёма, страхуй!» Вышли оба. Михалыч крикнул: «Да не ты, другой!» Ушли оба. Штанга висит, Саня под ней задумался.',c:[
+   {t:'Пусть страхуют вдвоём',d:'два Тёмы лучше одного',f:()=>{if(chance(.7)){mor(2);return 'Два Тёмы подхватили штангу, Саню и лавку, на которой он лежал. Теперь это называется «двойная тёмная страховка». Дух +2.'}const v=S.dead.sanya?'tema':'sanya';const d=injure(v,'shoulder',1);mor(1);return d?`Каждый решил, что держит другой. ${N(v)} выбыл с вопросом: «Который из вас?»`:`Каждый решил, что держит другой. ${N(v)}: плечо, −1 ♥. Зато виноватого так и не нашли.`}},
+   {t:'Раздать бейджики',d:'порядок превыше всего',f:()=>{mor(1);heal('temik',1);return 'Гришиным почерком: «Тёма-1» и «Тёма-1.1». Тёмик сказал, что он не обновление. Но бейджик не снял. Тёмик +1 ♥, дух +1.'}}]},
+ {req:['tema','temik'],t:'Курьер принёс в Берлогу коробку: «Тёме, лично в руки. Хрупкое». Внутри что-то греет и пахнет мазью. Оба Тёмы ничего не заказывали.',c:[
+   {t:'Отдать Тёме',d:'он тут дольше',f:()=>{if(chance(.6)){const p=healPart('tema');heal('tema',1);return `Согревающий пояс сел как родной. Тёма: ${p?p+' полегче, ':''}+1 ♥. Тёмик понюхал пустую коробку и тоже почувствовал себя лучше.`}mor(1);return 'Это был пояс для собаки. Крупной. Тёме подошёл. Дух +1.'}},
+   {t:'Отдать Тёмику',d:'ему ещё ничего не дарили',f:()=>{if(chance(.6)){const p=healPart('temik');heal('temik',1);return `Мазь с перцем пробрала Тёмика до камуфляжа. ${p?cap(p)+' полегче, ':''}+1 ♥. Тёма сказал, что это была его мазь. Поздно.`}mor(1);return 'Мазь оказалась для копыт. Тёмик намазал колени и теперь цокает. Дух +1.'}}]},
+ {req:'temik',t:'Тёмик решил стать гибким. Скачал приложение «Шпагат за тридцать дней», сразу открыл день тридцатый и начал садиться.',c:[
+   {t:'Помочь надавить',d:'45% — шпагат, иначе колено',f:()=>{if(chance(.45)){mor(3);heal('temik',1);return 'Тёмик сел на шпагат! Встать не может, но это день тридцать первый. Занесли в душ прямо так. Дух +3, +1 ♥.'}const d=injure('temik','knee',1);return d?'Раздался звук, после которого приложение само себя удалило. Тёмик выбыл.':`Раздался звук, после которого приложение само себя удалило. Тёмик: ${injList('temik')}.`}},
+   {t:'Вернуть его в день первый',d:'дотянуться до носков',f:()=>{mor(1);S.tech+=.05;return 'Тёмик дотянулся до колен и сказал, что носки могут подойти сами. Гриша записал это как прогресс. Дух +1, техника чуть точнее.'}}]},
 ];
 
 function endDay(){
@@ -989,7 +1205,7 @@ function endDay(){
   cutscene(()=>eventPhase());
 }
 function eventPhase(){
-  let ev;do{const i=S.events.pop();ev=i==null?null:EVENTS[i]}while(ev&&ev.req&&S.dead[ev.req]);
+  let ev;do{const i=S.events.pop();ev=i==null?null:EVENTS[i]}while(ev&&ev.req&&[].concat(ev.req).some(k=>S.dead[k]));
   if(!ev)return dayIntro();
   showActor(null);showProp('');
   const done=r=>{team();hud();if(guard2([r]))return;story('Между тренировками',[r],[{t:`К тренировке ${S.day+1}`,primary:1,f:dayIntro}])};
@@ -997,11 +1213,14 @@ function eventPhase(){
 }
 
 /* ---------- ролики ---------- */
-const GEN={leha:'Лёху',tema:'Тёму',sanya:'Саню',dima:'Диму',grisha:'Гришу'};
+const GEN={leha:'Лёху',tema:'Тёму',sanya:'Саню',dima:'Диму',grisha:'Гришу',fedot:'Федота',temik:'Тёмика'};
+const GENI={leha:'Лёхи',tema:'Тёмы',sanya:'Сани',dima:'Димы',grisha:'Гриши',fedot:'Федота',temik:'Тёмика'};
 const N=k=>H[k].n;
 const partOf=k=>{const e=Object.entries(S.inj[k]).sort((a,b)=>b[1]-a[1])[0];return e?PARTS[e[0]]:'всё'};
 const other=(...ex)=>pick(alive().filter(k=>!ex.includes(k)))||alive()[0];
 const SCENES={
+ fm:c=>!S.dead.fedot&&!S.dead.temik?[['temik','Федот, научи технике.'],['fedot','Легко. Главное — дышать.'],['temik','А дальше?'],['fedot','А дальше не знаю. Я дальше пяти повторов не доходил.'],[!S.dead.dima?'dima':other('fedot','temik'),'А я дальше пятисот не считаю. Сбиваюсь.']]:null,
+ twins:c=>!S.dead.tema&&!S.dead.temik?[[!S.dead.dima?'dima':other('tema','temik'),'Тёма, иди страховать!'],['tema','Я?'],['temik','Я?'],[!S.dead.dima?'dima':other('tema','temik'),'Оба идите. Хоть кто-то поймает.'],[!S.dead.grisha?'grisha':other('tema','temik'),'Статистически вас перепутают сто процентов раз из ста.']]:null,
  complain:c=>c.inj.length?[[c.inj[0],`У меня ${partOf(c.inj[0])} болит так, что я его слышу. Он мне говорит: «Зачем?»`],[c.inj[1]||'leha',c.inj[1]?`Это ещё что. У меня ${partOf(c.inj[1])} хрустит, когда я просто думаю о тренировке.`:'Это ещё что. У меня болит то, что у тебя ещё даже не выросло.'],['grisha','Технически боль — это просто информация.'],['dima','Значит, я сегодня очень информированный.'],['tema','…'],['leha','Тёма опустился на одно колено. Видите? Он согласен.']]:null,
  memorial:c=>{const g=c.last;if(!g)return null;const q=S.how[g]==='quit';const sp=other(g);
   return q?[[sp,`Слышали? ${N(g)} ушёл. ${S.cause[g]}.`],['leha','Ну хоть живой.'],['dima','Это хуже. Мёртвые хотя бы сторис не выкладывают.'],['grisha','Предлагаю считать его павшим. Для статистики так красивее.'],['sanya','Можно я заберу его шейкер?'],['tema','Рано.'],['tema','…Ладно, забирай.']]
@@ -1085,18 +1304,18 @@ function bubbleTalk(lines,title,done){
   };
   say();
 }
-const HAT='<path d="M31 22 Q50 -16 69 22 Z" fill="#e8dcc0" stroke="#b8a888" stroke-width="1.5"/><rect x="29" y="17" width="42" height="7" rx="3" fill="#d8ccb0"/>';
+const HAT='<path d="M15 30 Q50 -34 85 30 Z" fill="#e8dcc0" stroke="#b8a888" stroke-width="1.5"/><rect x="12" y="24" width="76" height="9" rx="4" fill="#d8ccb0"/>';
 function placeHeroes(list,{left=22,right=78,extra='',cls=()=>''}={}){
-  const n=list.length;
-  return list.map((k,i)=>`<div class="ch dim" id="ch-${k}" style="left:${n===1?(left+right)/2:left+i*(right-left)/(n-1)}%"><div class="idle ${cls(k)}" style="animation-delay:${rnd(0,2).toFixed(1)}s">${hero(k,S.dizzy[k]?'dizzy':'',S.inj[k],typeof extra==='function'?extra(k):extra)}</div></div>`).join('');
+  const n=list.length,hs=n>5?Math.round(64*5.6/n):0;
+  return list.map((k,i)=>`<div class="ch dim" id="ch-${k}" style="left:${n===1?(left+right)/2:left+i*(right-left)/(n-1)}%${hs?`;height:${hs}%`:''}"><div class="idle ${cls(k)}" style="animation-delay:${rnd(0,2).toFixed(1)}s">${hero(k,S.dizzy[k]?'dizzy':'',S.inj[k],typeof extra==='function'?extra(k):extra)}</div></div>`).join('');
 }
 function closeCut(){const c=$('#cut');c.classList.remove('on');c.innerHTML=''}
 
 /* ---------- баня ---------- */
-const TOL={leha:98,tema:118,sanya:106,dima:142,grisha:110};
-const BLEAVE={leha:'Лёха: «У меня закипело то, что и так болело». Выходит, держась за поясницу.',tema:'Тёма поймал мутного, опустился на одно колено — и так, на колене, уполз к двери.',sanya:'Саня пытался высидеть. Не получилось. Выходит красный, как помидор, и такой же грустный.',dima:'Дима вышел. Сам. Впервые в жизни. Значит, там правда ад.',grisha:'Гриша посмотрел на градусник, посчитал и спокойно вышел. Ровно вовремя. Как всегда.'};
-const BOVER={leha:'Лёха пересидел. Выводят под руки, по дороге он рассказывает, что видел свет. Свет был от лампочки. Голова: −1 ♥.',tema:'Тёма поймал мутного на верхнем полке и съехал вниз головой вперёд. Голова: −1 ♥.',sanya:'Саня поплыл и приложился лбом о полок. Звук был как у гонга. Голова: −1 ♥.',dima:'Дима пересидел даже себя. Вышел, сел в сугроб — сугроб зашипел. Голова: −1 ♥.',grisha:'Гриша впервые ошибся в расчётах. Вышел, держась за стену и бормоча формулы. −1 ♥.'};
-const BKO={leha:'Лёху вынесли на руках и положили в сугроб. Сугроб растаял. Лёха выбыл — сварился вместе со всеми своими болячками.',tema:'Тёма опустился на одно колено на верхнем полке — и так и остался. Выносили вчетвером, как памятник. Выбыл.',sanya:'Саня пахал до последнего градуса. Последний градус победил. Вынесли. Выбыл.',dima:'Дима поддавал, пока сам не стал паром. Говорят, его до сих пор чувствуют в парилке по запаху эвкалипта. Выбыл.',grisha:'Гриша доказал теорию о пределе человеческого тела. На себе. Выбыл.'};
+const TOL={leha:98,tema:118,sanya:106,dima:142,grisha:110,fedot:100,temik:128};
+const BLEAVE={leha:'Лёха: «У меня закипело то, что и так болело». Выходит, держась за поясницу.',tema:'Тёма поймал мутного, опустился на одно колено — и так, на колене, уполз к двери.',sanya:'Саня пытался высидеть. Не получилось. Выходит красный, как помидор, и такой же грустный.',dima:'Дима вышел. Сам. Впервые в жизни. Значит, там правда ад.',grisha:'Гриша посмотрел на градусник, посчитал и спокойно вышел. Ровно вовремя. Как всегда.',fedot:'Федот парился по технике: правильно дышал, правильно сидел — и через три минуты правильно вышел.',temik:'Тёмик сказал, что парится только в камуфляже, чтобы пар его не нашёл. Пар нашёл. Тёмик вышел.'};
+const BOVER={leha:'Лёха пересидел. Выводят под руки, по дороге он рассказывает, что видел свет. Свет был от лампочки. Голова: −1 ♥.',tema:'Тёма поймал мутного на верхнем полке и съехал вниз головой вперёд. Голова: −1 ♥.',sanya:'Саня поплыл и приложился лбом о полок. Звук был как у гонга. Голова: −1 ♥.',dima:'Дима пересидел даже себя. Вышел, сел в сугроб — сугроб зашипел. Голова: −1 ♥.',grisha:'Гриша впервые ошибся в расчётах. Вышел, держась за стену и бормоча формулы. −1 ♥.',fedot:'Федот пересидел: техника была безупречной, дыхалка — нет. Вынесли под руки. Голова: −1 ♥.',temik:'Тёмик пересидел и задремал на полке. Будили всей командой, сначала по ошибке разбудили Тёму. Голова: −1 ♥.'};
+const BKO={leha:'Лёху вынесли на руках и положили в сугроб. Сугроб растаял. Лёха выбыл — сварился вместе со всеми своими болячками.',tema:'Тёма опустился на одно колено на верхнем полке — и так и остался. Выносили вчетвером, как памятник. Выбыл.',sanya:'Саня пахал до последнего градуса. Последний градус победил. Вынесли. Выбыл.',dima:'Дима поддавал, пока сам не стал паром. Говорят, его до сих пор чувствуют в парилке по запаху эвкалипта. Выбыл.',grisha:'Гриша доказал теорию о пределе человеческого тела. На себе. Выбыл.',fedot:'Федота вынесли с идеально прямой спиной. Даже без сознания — техника. Федот выбыл: сварился.',temik:'Тёмика выносили вчетвером. Тёма на всякий случай кричал: «Я здесь, я живой!» Тёмик выбыл: сварился.'};
 const HOT=[[95,['Не жарко. Поддай ещё.','Это пока прихожая ада.','Норм. Как летом на даче в теплице.']],[115,['Уши начинают сворачиваться.','Я чувствую, как испаряется мой креатин.','У меня бинт приварился к колену.']],[135,['Я вижу свою бабушку. Она говорит: «Выйди, дурак».','Я больше не человек. Я пельмень.','Переверните меня, с этой стороны я готов.']],[999,['Я слышу цвета.','Тут кто-то есть, кроме нас. Его зовут Пар.','Это уже не баня. Это духовка с вениками.']]];
 function banyaSVG(temp){
   const h=clamp((temp-60)/120,0,1);
@@ -1206,6 +1425,8 @@ const POIS={
  sanya:['Саня очень пытался переварить последствия {g}. Не получилось. Скорая.','Саня пашет в туалете уже сорок минут. Причина — порция {g}.'],
  dima:['Дима переварил бы гвоздь. Но после {g} даже он сдался. Увезли.','Дима говорит, что после {g} из него «просто выходит слабость». Выходит она долго.'],
  grisha:['Гриша прочитал состав {g} уже после. Потерял сознание от прочитанного. Скорая.','Гриша ведёт дневник симптомов после {g}. Уже третья страница.'],
+ fedot:['Федот съел порцию {g} строго по технике. Не помогло. Скорая.','Федот после {g} бегает в туалет на многоповторку. Его слабое место.'],
+ temik:['Тёмик съел весь тазик {g} в одно лицо. Скорая приехала за Тёмой, но забрала правильного.','Тёмик после {g} позеленел — под цвет камуфляжа. Маскировка идеальная.'],
 };
 function tableSVG(dishes,drink){
   const items=dishes.map((d,i)=>{const x=260+i*300;const id=DISHES.indexOf(d);
@@ -1303,7 +1524,7 @@ const GLAMTALK=[
 ];
 function glamScene(r,next){
   const cut=$('#cut');showActor(null);showProp('');cut.classList.add('on');
-  cut.innerHTML=podiumSVG()+placeHeroes(alive(),{left:10,right:alive().length>3?62:54})+`<div class="ch dim" id="ch-glam" style="left:86%"><div class="idle">${hero('glam','',{},GLAMX)}</div></div><div id="cutT">Помост · ${S.final.w}:${r-S.final.w}</div><div id="bub"></div>`;
+  cut.innerHTML=podiumSVG()+placeHeroes(alive(),{left:9,right:alive().length>5?66:alive().length>3?62:54})+`<div class="ch dim" id="ch-glam" style="left:86%${alive().length>5?`;height:${Math.round(64*5.6/alive().length)}%`:''}"><div class="idle">${hero('glam','',{},GLAMX)}</div></div><div id="cutT">Помост · ${S.final.w}:${r-S.final.w}</div><div id="bub"></div>`;
   bubbleTalk(GLAMTALK[r](),'Помост · «Гламур»',()=>{closeCut();next()});
 }
 function finalRound(){
@@ -1322,9 +1543,11 @@ function finalRound(){
 const LAST={
  leha:'Остался только Лёха. Всё болит, всё отказывает — а он стоит. Оказалось, когда болит всё, ничего не болит особенно.',
  tema:'Остался только Тёма. Стоит на одном колене посреди Берлоги — и это поза не слабости, а памяти.',
- sanya:'Остался только Саня. Он пахал за пятерых. Не всегда получалось. Но он единственный, кто ни разу не перестал пытаться.',
+ sanya:'Остался только Саня. Он пахал за семерых. Не всегда получалось. Но он единственный, кто ни разу не перестал пытаться.',
  dima:'Остался только Дима. Ну конечно Дима. Он даже не заметил, что все выбыли — думал, остальные вышли попить.',
- grisha:'Остался только Гриша. Он предсказал это ещё на слайде 37. Теперь он пишет книгу «Как выжить в кроссфите: опыт одного из пяти».',
+ grisha:'Остался только Гриша. Он предсказал это ещё на слайде 37. Теперь он пишет книгу «Как выжить в кроссфите: опыт одного из семи».',
+ fedot:'Остался только Федот. Один повтор — идеальный. Больше и не надо: в одиночку многоповторка не считается.',
+ temik:'Остался только Тёмик. Наконец-то в Берлоге один Тёма — и это он.',
 };
 function ending(){
   const a=alive(),w=S.final.w,done=S.final.r>=3,quits=ORDER.filter(k=>S.how[k]==='quit').length;
@@ -1334,10 +1557,12 @@ function ending(){
   else if(quits>=3){id='scatter';title='Разбежались';text=`Половина команды просто ушла: ${ORDER.filter(k=>S.how[k]==='quit').map(k=>H[k].n).join(', ')}. Без скандалов, без обид — просто кончилось терпение. Оставшиеся иногда видят ушедших в соцсетях: баня, дача, шахматы. Выглядят счастливыми. Это обиднее всего.`}
   else if(ORDER.filter(k=>S.how[k]==='poison').length>=2){id='ambulance';title='Скорая знает дорогу в Берлогу';text=`После застолья скорая приезжала ${ORDER.filter(k=>S.how[k]==='poison').length} раза. На последнем вызове водитель сам спросил: «Шаурма или селёдка?» ${a.length?`Оставшиеся (${a.map(k=>H[k].n).join(', ')}) ${done&&w>=2?'всё-таки выиграли — бледные, но гордые':'доиграли соревнования между походами в туалет'}.`:''} Михалыч теперь проверяет срок годности даже у воды.`}
   else if(ORDER.filter(k=>S.how[k]==='steam').length>=2){id='steam';title='Лёгкого пара';text=`Парилка забрала ${ORDER.filter(k=>S.how[k]==='steam').map(k=>H[k].n).join(' и ')}. В Берлоге повесили табличку «Больше двух ковшей — только с разрешения Михалыча». Оставшиеся ${done&&w>=2?'выиграли соревнования и посвятили победу пару':'проиграли, но теперь знают свой предел. Точнее, предел друзей'}.`}
+  else if(a.length===2&&!S.dead.tema&&!S.dead.temik){id='twotemas';title='Два Тёмы';text=(done&&w>=2?'В строю остались двое, и оба Тёмы. Судья вручил кубок Тёме, потом вручил его же Тёмику, потом ушёл пересчитывать протокол и не вернулся. «Гламур» подал протест: по документам выступал один человек.':'В строю остались двое, и оба Тёмы. Судья так и не понял, сколько неистовых было на помосте: в протоколе написано «Тёма, 1,5 шт.».')+' Михалыч теперь кричит просто «Тёма!» — и ни разу не ошибся.'}
+  else if(S.etalon&&done&&w>=2){id='etalon';title='Эталон';text='Последний комплекс Федот сделал по технике. Судьи не ставили баллы — они конспектировали. Один повтор показали в замедлении на большом экране, и Эдик из «Гламура» впервые выключил камеру, чтобы посмотреть глазами. Потом Федот лёг на помост и сорок минут дышал. Тоже безупречно.'}
   else if(S.wish&&done&&w>=2){id='newyear';title='Новогоднее чудо';text=`Михалыч снял бороду Деда Мороза и сказал, что это не он — это всё неистовые. Кубок «Битвы в Берлоге» поставили под ёлку, завернув в бинт: другой упаковки в зале не нашлось. ${a.map(k=>H[k].n).join(', ')} встречают Новый год чемпионами. Желание сбылось. Колени — не у всех.`}
   else if(a.length===1){id='last';title='Последний неистовый';text=LAST[a[0]]+(totInj(a[0])?` На нём: ${injList(a[0])}. Он носит это как медали.`:'')+(done&&w>=2?' И он выиграл. Один. Против «Гламура».':'')}
-  else if(done&&w>=2&&a.length===5&&injSum>=6){id='cast';title='Чемпионы в гипсе';text=`Все пятеро живы, «Гламур» разбит. На пьедестал поднимались по очереди, потому что костыль на всех один. Общий счёт травм: ${injSum}. Михалыч сказал, что это лучшая и самая дорогая команда в его жизни.`}
-  else if(done&&w>=2&&a.length===5){id='forever';title='Неистовые навсегда';text='Все пятеро живы, «Гламур» разбит. Лёха жалуется на колено — значит, всё в порядке. Тёма на одном колене, но от счастья. Саня пахал, и получилось. Дима продолжает херачить, ему не сказали, что всё закончилось. Гриша уже анализирует победу.'}
+  else if(done&&w>=2&&a.length===ORDER.length&&injSum>=8){id='cast';title='Чемпионы в гипсе';text=`Все семеро живы, «Гламур» разбит. На пьедестал поднимались по очереди, потому что костыль на всех один. Общий счёт травм: ${injSum}. Михалыч сказал, что это лучшая и самая дорогая команда в его жизни.`}
+  else if(done&&w>=2&&a.length===ORDER.length){id='forever';title='Неистовые навсегда';text='Все семеро живы, «Гламур» разбит. Лёха жалуется на колено — значит, всё в порядке. Тёма на одном колене, но от счастья. Саня пахал, и получилось. Дима продолжает херачить, ему не сказали, что всё закончилось. Гриша уже анализирует победу. Федот сделал круг почёта: один, зато идеальный. Тёмика наградили дважды — первый раз вместо Тёмы.'}
   else if(done&&w>=2){id='crutches';title='Чемпионы на костылях';text=`Победа! Дорогой ценой. На пьедестал поднялись ${a.map(k=>H[k].n).join(', ')}. Одно место на пьедестале оставили пустым — для тех, кто не дошёл.`}
   else if(S.morale>=6){id='kebab';title='Проиграли, но шашлыки наши';text='«Гламур» победил. Но вечером «Гламур» пил смузи, а неистовые жарили шашлык и до ночи сравнивали бинты. Через год реванш. Как колено у Лёхи позволит.'}
   else{id='glamour';title='Гламур победил';text='«Гламур» забрал кубок и сделал с ним сорок селфи. Неистовые разошлись молча, прихрамывая. Только Дима остался в зале и херачит бёрпи.'}
@@ -1346,9 +1571,9 @@ function ending(){
   if(ONLINE!==false)ensurePlayer().then(syncMeta).catch(()=>{});
   show('end');
   $('#eTitle').textContent=title;$('#eText').textContent=text;
-  $('#eAlive').innerHTML=a.map(k=>`<div>${hero(k,'',S.inj[k])}<b>${H[k].n}</b>${totInj(k)?injList(k):'<span style="color:#9ff0bd">ни царапины</span>'}</div>`).join('');
+  const vic=done&&w>=2&&S.morale>0;$('#eAlive').innerHTML=a.map((k,i)=>`<div>${vic?hero(k,'joy',S.inj[k],'',POSE[i%2?'win':'win2']):hero(k,'',S.inj[k])}<b>${H[k].n}</b>${totInj(k)?injList(k):'<span style="color:#9ff0bd">ни царапины</span>'}</div>`).join('');
   $('#eGraves').innerHTML=S.deadOrder.map(k=>`<div class="grave"><b>${H[k].n}</b><small>${S.cause[k]}</small><small>${{quit:'ушёл сам',poison:'отравился',steam:'сварился'}[S.how[k]]||'он пытался'}</small></div>`).join('');
-  $('#eStats').innerHTML=`<div><b>${S.learned.length}/7</b>движений</div><div><b>${a.length}/5</b>в строю</div><div><b>${S.final.w}</b>комплексов</div><div><b>${S.stats.hurt}</b>травм</div>`;
+  $('#eStats').innerHTML=`<div><b>${S.learned.length}/7</b>движений</div><div><b>${a.length}/${ORDER.length}</b>в строю</div><div><b>${S.final.w}</b>комплексов</div><div><b>${S.stats.hurt}</b>травм</div>`;
   $('#endsFound2').textContent=`Открыто финалов: ${ENDS.length} из ${NEND}`;
   $('#eGal').innerHTML=galHTML(id);$('#medBox').hidden=true;$('#medBox').innerHTML='';$('#medB').textContent='Медкарта команды';
   const ed=$('#eDaily');
@@ -1357,14 +1582,16 @@ function ending(){
     ed.hidden=false;ed.innerHTML=`<span>Комплекс дня · ${dm.n}</span><b>${sc}</b><span>${plural(sc,'очко','очка','очков')}${best?(sc>best?' · новый рекорд дня!':` · твой лучший сегодня: ${best}`):''}</span><small>10 за освоенное движение, 12 за каждого в строю, 30 за комплекс, 3 за дух, +20 за победу</small>`;
     if(ONLINE!==false)postDaily(S.daily.date,sc)}
   else ed.hidden=true;
-  if(['forever','cast','crutches','newyear'].includes(id)){sWin();setTimeout(sWin,500)}else sDead();
+  const champ=done&&w>=2;if(['forever','cast','crutches','newyear','etalon'].includes(id)||id==='twotemas'&&champ){sWin();setTimeout(sWin,500)}else sDead();
 }
 
 const ENDINGS=[
  {id:'forever',t:'Неистовые навсегда',h:'Победи «Гламур», не потеряв никого'},
- {id:'cast',t:'Чемпионы в гипсе',h:'Победи впятером, собрав 6+ травм'},
+ {id:'cast',t:'Чемпионы в гипсе',h:'Победи всем составом, собрав 8+ травм'},
  {id:'crutches',t:'Чемпионы на костылях',h:'Победи, но не полным составом'},
  {id:'newyear',t:'Новогоднее чудо',h:NY?'Загадай желание Деду Морозу — и победи':'Открывается только в декабре и январе'},
+ {id:'etalon',t:'Эталон',h:'Победи, а последний комплекс доверь Федоту — по технике'},
+ {id:'twotemas',t:'Два Тёмы',h:'Пусть в строю останутся только Тёма и Тёмик'},
  {id:'last',t:'Последний неистовый',h:'Дойди до конца с одним-единственным героем'},
  {id:'kebab',t:'Проиграли, но шашлыки наши',h:'Проиграй, но с духом команды 6+'},
  {id:'glamour',t:'Гламур победил',h:'Проиграй и упади духом'},
@@ -1372,7 +1599,7 @@ const ENDINGS=[
  {id:'ambulance',t:'Скорая знает дорогу в Берлогу',h:'Двое отравились на застолье'},
  {id:'steam',t:'Лёгкого пара',h:'Парилка забирает двоих'},
  {id:'chat',t:'Чат удалён',h:'Доведи дух команды до нуля'},
- {id:'yoga',t:'Все ушли в йогу',h:'Потеряй всех пятерых'},
+ {id:'yoga',t:'Все ушли в йогу',h:'Потеряй всех семерых'},
 ];
 const galHTML=cur=>`<div class="gal">${ENDINGS.map(e=>{const o=ENDS.includes(e.id);return `<div class="gt${o?' o':''}${e.id===cur?' cur':''}"><b>${o?e.t:'???'}</b><small>${o?(e.id===cur?'этот финал':'открыт'):'Подсказка: '+e.h}</small></div>`}).join('')}</div>`;
 function openGal(){show('gal');$('#galN').textContent=`Открыто ${ENDS.length} из ${NEND}`;$('#galBody').innerHTML=galHTML(null)}
@@ -1380,7 +1607,7 @@ function openGal(){show('gal');$('#galN').textContent=`Открыто ${ENDS.len
 const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const wrapT=(t,n)=>{const w=String(t).split(' '),r=[];let c='';for(const x of w){if((c+' '+x).trim().length>n){if(c)r.push(c);c=x}else c=(c+' '+x).trim()}if(c)r.push(c);return r};
 function medSVG(){
-  const W=1000,Hh=640,cw=190,F='Arial Black,Impact,sans-serif',F2='Arial,Helvetica,sans-serif';
+  const cw=170,W=40+ORDER.length*cw,Hh=640,F='Arial Black,Impact,sans-serif',F2='Arial,Helvetica,sans-serif';
   let o=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${Hh}" width="${W}" height="${Hh}"><defs><filter id="xr" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="-.18 -.35 -.07 0 .62 -.25 -.5 -.09 0 .86 -.3 -.59 -.11 0 1 0 0 0 1 0"/></filter><pattern id="gr" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0 H0 V25" fill="none" stroke="#1f4a7a" stroke-width="1"/></pattern></defs>
   <rect width="${W}" height="${Hh}" fill="#081a33"/><rect width="${W}" height="${Hh}" fill="url(#gr)" opacity=".55"/>
   <text x="30" y="52" font-family="${F}" font-size="32" fill="#e8f4ff">МЕДКАРТА · «БЕРЛОГА»</text>
@@ -1388,13 +1615,13 @@ function medSVG(){
   <text x="30" y="84" font-family="${F2}" font-size="18" fill="#8fb8e8">Финал: ${esc(S.endTitle||'—')} · счёт ${S.final.w}:${Math.max(0,S.final.r-S.final.w)} · травм за игру: ${S.stats.hurt}</text>`;
   ORDER.forEach((k,i)=>{const x=20+i*cw,d=S.dead[k],inj=Object.entries(S.inj[k]);
     o+=`<rect x="${x+8}" y="100" width="${cw-16}" height="476" rx="12" fill="#0d2748" stroke="#2a5a92"/>`;
-    o+=`<g filter="url(#xr)" opacity="${d?.55:1}">${hero(k,d?'sad':'',S.inj[k]).replace('<svg ',`<svg x="${x+20}" y="108" width="150" height="249" `)}</g>`;
-    for(const[p,sev]of inj){const[px,py]=PART_POS[p];o+=`<circle cx="${(x+20+150*px/100).toFixed(1)}" cy="${(108+249*py/100).toFixed(1)}" r="${8+sev*4}" fill="#ff3b2f22" stroke="#ff3b2f" stroke-width="3"/>`}
+    o+=`<g filter="url(#xr)" opacity="${d?.55:1}">${hero(k,d?'sad':'',S.inj[k]).replace('<svg ',`<svg x="${x+17}" y="112" width="136" height="226" `)}</g>`;
+    for(const[p,sev]of inj){const[px,py]=PART_POS[p];o+=`<circle cx="${(x+17+136*px/100).toFixed(1)}" cy="${(112+226*py/100).toFixed(1)}" r="${8+sev*4}" fill="#ff3b2f22" stroke="#ff3b2f" stroke-width="3"/>`}
     if(d)o+=`<g transform="translate(${x+cw/2} 240) rotate(-14)"><rect x="-72" y="-22" width="144" height="42" rx="6" fill="#081a33cc" stroke="#ff3b2f" stroke-width="4"/><text y="10" text-anchor="middle" font-family="${F}" font-size="24" fill="#ff3b2f">${S.how[k]==='quit'?'УШЁЛ':'ВЫБЫЛ'}</text></g>`;
     o+=`<text x="${x+cw/2}" y="390" text-anchor="middle" font-family="${F}" font-size="24" fill="#fff">${esc(H[k].n)}</text>`;
     const L=inj.length?inj.map(([p,s])=>`${PARTS[p]} — ${s>=3?'тяжёлая':s===2?'серьёзная':'лёгкая'}`):['ни царапины'];const nI=L.length;
-    if(d)L.push(...wrapT(S.cause[k],21));
-    L.slice(0,8).forEach((t,j)=>o+=`<text x="${x+cw/2}" y="${420+j*21}" text-anchor="middle" font-family="${F2}" font-size="15.5" fill="${j>=nI?'#ff9a92':'#cfe4ff'}">${esc(t)}</text>`);
+    if(d)L.push(...wrapT(S.cause[k],19));
+    L.slice(0,8).forEach((t,j)=>o+=`<text x="${x+cw/2}" y="${420+j*21}" text-anchor="middle" font-family="${F2}" font-size="14.5" fill="${j>=nI?'#ff9a92':'#cfe4ff'}">${esc(t)}</text>`);
   });
   return o+`<text x="30" y="612" font-family="${F2}" font-size="17" fill="#8fb8e8">Лечащий врач: Лёха (без лицензии). Заключение: тренироваться дальше. До талого.</text></svg>`;
 }
@@ -1403,7 +1630,7 @@ async function medShow(){
   const box=$('#medBox');if(!box.hidden){box.hidden=true;$('#medB').textContent='Медкарта команды';return}
   box.hidden=false;box.innerHTML='<p class="bnote">Делаю рентген…</p>';$('#medB').textContent='Скрыть медкарту';
   try{const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(medSVG());await img.decode();
-    const c=document.createElement('canvas');c.width=2000;c.height=1280;c.getContext('2d').drawImage(img,0,0,2000,1280);
+    const c=document.createElement('canvas');const MW=(40+ORDER.length*170)*2;c.width=MW;c.height=1280;c.getContext('2d').drawImage(img,0,0,MW,1280);
     medBlob=await new Promise(r=>c.toBlob(r,'image/png'));const u=URL.createObjectURL(medBlob);
     box.innerHTML=`<img src="${u}" alt="Медкарта команды: травмы каждого героя"><p class="bnote">На телефоне можно зажать картинку и сохранить.</p><button class="btn" id="medSave">Сохранить картинку</button>`;
     $('#medSave').onclick=async()=>{sClick();if(DLNS){try{await DLNS.save({filename:'medkarta-berloga.png',data:medBlob});return}catch(e){if(e&&['declined','rate_limited'].includes(e.code))return}}const f=new File([medBlob],'medkarta-berloga.png',{type:'image/png'});
@@ -1413,8 +1640,9 @@ async function medShow(){
 }
 /* ---------- статистика ---------- */
 const API='https://abacus.jasoncameron.dev',NS='neistovye-berloga';
-let LS={games:0,heroes:{leha:0,tema:0,sanya:0,dima:0,grisha:0}};
+let LS={games:0,heroes:{}};
 try{const v=JSON.parse(localStorage.getItem('neist-stats'));if(v&&v.heroes)LS=v}catch(e){}
+ORDER.forEach(k=>{LS.heroes[k]=LS.heroes[k]||0});
 const saveLS=()=>{try{localStorage.setItem('neist-stats',JSON.stringify(LS))}catch(e){}};
 let GLOBAL=null,ONLINE=null;
 const cnt=j=>{if(!j)return 0;const v=j.count??j.value;return Number(v)||0};
@@ -1527,7 +1755,7 @@ function titleScreen(){
   const r=loadRun(),cb=$('#cont'),sb=$('#start');cb.hidden=!r;
   if(r){cb.textContent='Продолжить · '+(r.ph==='final'?'соревнования':`тренировка ${r.S.day+1}/7`)+(r.S.daily?' · комплекс дня':'');sb.textContent='Новая игра';sb.className='btn ghost'}else{sb.textContent='Погнали';sb.className='btn'}
   $('#daily').innerHTML=`Комплекс дня<small>${dailyMod().n}</small>`;$('#toGal').textContent=`Финалы ${ENDS.length}/${NEND}`;
-  $('#news').textContent=`Новое: способности героев ★, «Комплекс дня» с общей таблицей, медкарта, капитан «Гламура»${NY?' и Новый год в Берлоге':''}.`;
+  $('#news').textContent=`Новое: герои двигаются и корчат рожи, у Федота и Тёмика свои истории, открыты финалы «Эталон» и «Два Тёмы»${NY?', в Берлоге Новый год':''}.`;
   const tb=$('#toTitle');if(tb){delete tb.dataset.c;tb.textContent='В меню'}sndUI();
   renderStats();loadGlobal();
   $('#endsFound').textContent=ENDS.length?'':`Финалов: ${NEND}. Какой откроешь ты?`;
