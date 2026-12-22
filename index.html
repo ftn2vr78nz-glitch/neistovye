@@ -872,7 +872,7 @@ function start(daily){{const v=$('#myName')&&$('#myName').value;if(v){myName=cle
   if(NY){const w=idx.find(i=>EVENTS[i].wish),rest=sh(idx.filter(i=>EVENTS[i].ny&&i!==w));order.splice(1,0,w);order.splice(3,0,rest[0])}
   S.events=order.reverse();
   show('game');$('#bg').innerHTML=bgSVG();closeCut();dayIntro()}
-function resume(){const r=loadRun();if(!r)return titleScreen();S=r.S;S.ab=S.ab||{};S.bench=S.bench||{};curGear=S.gear;show('game');$('#bg').innerHTML=bgSVG();closeCut();showActor(null);showProp('');
+function resume(){const r=loadRun();if(!r)return titleScreen();S=r.S;S.ab=S.ab||{};S.bench=S.bench||{};{const D=newState();for(const f in D){const d=D[f];if(d&&typeof d==='object'&&!Array.isArray(d)&&'leha' in d){S[f]=S[f]||{};for(const k of ORDER)if(S[f][k]===undefined)S[f][k]=d[k]}else if(S[f]===undefined)S[f]=d}}curGear=S.gear;show('game');$('#bg').innerHTML=bgSVG();closeCut();showActor(null);showProp('');
   if(r.ph==='final')finalRound();else dayMenu([])}
 function gearScreen(next){
   const cut=$('#cut');showActor(null);showProp('');cut.classList.add('on');
